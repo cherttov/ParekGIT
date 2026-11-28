@@ -2,7 +2,7 @@
 
 namespace ParekGIT.Core.Services
 {
-	public class TemplateService : ITemplateService
+	internal sealed class TemplateService : ITemplateService
 	{
 		private readonly IFileSystemService _fileSystem;
 		private readonly ILogger _logger;

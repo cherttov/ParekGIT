@@ -2,7 +2,7 @@
 
 namespace ParekGIT.Core.Services
 {
-	public class AppDataPaths : IAppDataPaths
+	internal sealed class AppDataPaths : IAppDataPaths
 	{
 		private const string AppName = "ParekGIT";
 
