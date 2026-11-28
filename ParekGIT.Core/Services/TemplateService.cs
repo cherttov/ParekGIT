@@ -6,6 +6,7 @@ namespace ParekGIT.Core.Services
 	{
 		private readonly IFileSystemService _fileSystem;
 		private readonly ILogger _logger;
+
 		private readonly string _gitIgnoreTemplatesDir;
 		private readonly string _licenseTemplatesDir;
 
@@ -22,9 +23,7 @@ namespace ParekGIT.Core.Services
 
 		public async Task WriteGitIgnoreAsync(string repoPath, string templateName)
 		{
-			string templatePath = Path.Combine(_gitIgnoreTemplatesDir, $"{templateName}.txt");
-			if (!_fileSystem.FileExists(templatePath)) throw new FileNotFoundException($"GitIgnore template '{templateName}' not found.");
-
+			string templatePath = ResolveTemplatePath(_gitIgnoreTemplatesDir, templateName, "GitIgnore");
 			string content = await _fileSystem.ReadAllTextAsync(templatePath);
 
 			string destinationPath = Path.Combine(repoPath, ".gitignore");
@@ -33,9 +32,7 @@ namespace ParekGIT.Core.Services
 
 		public async Task WriteLicenseAsync(string repoPath, string templateName, string year, string organization, string project)
 		{
-			string templatePath = Path.Combine(_licenseTemplatesDir, $"{templateName}.txt");
-			if (!_fileSystem.FileExists(templatePath)) throw new FileNotFoundException($"License template '{templateName}' not found.");
-
+			string templatePath = ResolveTemplatePath(_licenseTemplatesDir, templateName, "License");
 			string content = await _fileSystem.ReadAllTextAsync(templatePath);
 
 			// Replace placeholders
@@ -50,6 +47,19 @@ namespace ParekGIT.Core.Services
 
 			string destinationPath = Path.Combine(repoPath, "LICENSE");
 			await _fileSystem.WriteAllTextAsync(destinationPath, content);
+		}
+
+		// Private helpers
+		private string ResolveTemplatePath(string templatesDir, string templateName, string label)
+		{
+			if (string.IsNullOrWhiteSpace(templateName) || Path.GetFileName(templateName) != templateName)
+				throw new ArgumentException($"Invalid {label} template name '{templateName}'.", nameof(templateName));
+
+			string templatePath = Path.Combine(templatesDir, $"{templateName}.txt");
+			if (!_fileSystem.FileExists(templatePath))
+				throw new FileNotFoundException($"{label} template '{templateName}' not found.");
+
+			return templatePath;
 		}
 	}
 }
