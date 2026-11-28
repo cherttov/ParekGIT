@@ -75,7 +75,7 @@ namespace ParekGIT.Core.Services
 		// Private methods
 		private void OnFileActivity(object sender, FileSystemEventArgs e)
 		{
-			if (e.FullPath.Contains($"{Path.DirectorySeparatorChar}.git", PathHelper.Comparison)) return;
+			if (e.FullPath.EndsWith($"{Path.DirectorySeparatorChar}.git", PathHelper.Comparison)) return;
 
 			_debounceTimer.Stop();
 			_debounceTimer.Start();
