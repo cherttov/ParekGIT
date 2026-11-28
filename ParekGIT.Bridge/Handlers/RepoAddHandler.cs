@@ -43,8 +43,8 @@ namespace ParekGIT.Bridge.Handlers
 				throw new DirectoryNotFoundException("Selected folder is not a valid Git repository.");
 
 			// Create repo object & check for remote
-			string repoName = new DirectoryInfo(repoPath).Name;
-			DateTime lastAccessed = new DirectoryInfo(repoPath).LastAccessTimeUtc;
+			string repoName = Path.GetFileName(repoPath);
+			DateTime lastAccessed = await _fileSystem.GetDirectoryLastAccessTimeUtcAsync(repoPath);
 			string? remoteUrl = await _statusService.GetRemoteUrlAsync(repoPath);
 
 			var repo = new GitRepository

@@ -7,6 +7,7 @@ namespace ParekGIT.Core.Services
 	internal sealed class RepositoryWatcher : IRepositoryWatcher
 	{
 		private readonly ILogger _logger;
+		private readonly IFileSystemService _fileSystem;
 		private readonly Lock _syncLock = new();
 		private readonly Timer _debounceTimer;
 
@@ -17,9 +18,11 @@ namespace ParekGIT.Core.Services
 		public event EventHandler<string>? OnFilesChanged;
 
 		// Constructor
-		public RepositoryWatcher(ILogger logger)
+		public RepositoryWatcher(ILogger logger, IFileSystemService fileSystem)
 		{
 			_logger = logger;
+			_fileSystem = fileSystem;
+
 			_debounceTimer = new Timer(500);
 			_debounceTimer.AutoReset = false;
 			_debounceTimer.Elapsed += (sender, e) => TimerElapsed();
@@ -48,7 +51,7 @@ namespace ParekGIT.Core.Services
 
 				StopWatcherInternal();
 
-				if (string.IsNullOrWhiteSpace(repoPath) || !Directory.Exists(repoPath))
+				if (string.IsNullOrWhiteSpace(repoPath) || !_fileSystem.DirectoryExists(repoPath))
 					return;
 
 				StartWatcherInternal(repoPath);
