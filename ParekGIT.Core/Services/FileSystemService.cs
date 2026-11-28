@@ -21,7 +21,7 @@ namespace ParekGIT.Core.Services
 		public bool DirectoryExists(string path) => Directory.Exists(path);
 
 		// Create
-		public Task CreateDirectory(string path)
+		public Task CreateDirectoryAsync(string path)
 		{
 			Directory.CreateDirectory(path);
 
@@ -125,7 +125,7 @@ namespace ParekGIT.Core.Services
 			}
 		}
 
-		public Task DeleteFile(string path)
+		public Task DeleteFileAsync(string path)
 		{
 			File.Delete(path);
 			return Task.CompletedTask;

@@ -30,7 +30,7 @@ namespace ParekGIT.Core.Git.Services
 				throw new Exception($"Directory '{request.RepoName}' already exists.");
 
 			// Init repo
-			await _fileSystem.CreateDirectory(fullPath);
+			await _fileSystem.CreateDirectoryAsync(fullPath);
 			await _executor.ExecuteAsync(fullPath, ["init", "-b", "main"]);
 
 			// gitignore if not None

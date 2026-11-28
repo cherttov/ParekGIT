@@ -7,7 +7,7 @@
 		bool DirectoryExists(string path);
 
 		// Create
-		Task CreateDirectory(string path);
+		Task CreateDirectoryAsync(string path);
 
 		// Read
 		Task<string> ReadAllTextAsync(string path);
@@ -26,6 +26,6 @@
 
 		// Delete/RecycleBin
 		Task MoveDirectoryToRecycleBinAsync(string path);
-		Task DeleteFile(string path);
+		Task DeleteFileAsync(string path);
 	}
 }

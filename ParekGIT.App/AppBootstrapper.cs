@@ -33,7 +33,7 @@ namespace ParekGIT.App
 			var fileSystem = serviceProvider.GetRequiredService<IFileSystemService>();
 			var appDataPaths = serviceProvider.GetRequiredService<IAppDataPaths>();
 			foreach (string dir in appDataPaths.GetAllDirectories())
-				fileSystem.CreateDirectory(dir).GetAwaiter().GetResult();
+				fileSystem.CreateDirectoryAsync(dir).GetAwaiter().GetResult();
 
 			var settingsStore = serviceProvider.GetRequiredService<ISettingsStore>();
 			settingsStore.EnsureSettingsFileAsync().GetAwaiter().GetResult();

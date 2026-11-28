@@ -75,7 +75,7 @@ namespace ParekGIT.Data.Stores
 		public Task EnsureDefaultThemesAsync() => ExecuteLockedAsync(async () =>
 		{
 			if (!_fileSystem.DirectoryExists(_themesDir))
-				await _fileSystem.CreateDirectory(_themesDir);
+				await _fileSystem.CreateDirectoryAsync(_themesDir);
 
 			var assembly = typeof(JsonStore).Assembly;
 			const string prefix = "DefaultThemes/";
@@ -177,7 +177,7 @@ namespace ParekGIT.Data.Stores
 		private async Task WriteUserSettingsInternalAsync(UserSettings settings)
 		{
 			if (!_fileSystem.DirectoryExists(_settingsDir))
-				await _fileSystem.CreateDirectory(_settingsDir);
+				await _fileSystem.CreateDirectoryAsync(_settingsDir);
 			string json = JsonSerializer.Serialize<UserSettings>(settings, _options);
 			await _fileSystem.WriteAllTextAtomicAsync(_settingsPath, json);
 		}

@@ -46,7 +46,7 @@ namespace ParekGIT.Bridge.Handlers
 
 					try
 					{
-						await _fileSystem.DeleteFile(file);
+						await _fileSystem.DeleteFileAsync(file);
 						deletedCount++;
 					}
 					catch (Exception ex)
