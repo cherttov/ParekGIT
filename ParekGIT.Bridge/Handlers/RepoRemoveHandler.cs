@@ -11,16 +11,18 @@ namespace ParekGIT.Bridge.Handlers
 	{
 		private readonly PhotinoWindow _window;
 		private readonly IRepositoryStore _repoStore;
+		private readonly IRepositoryWatcher _repoWatcher;
 		private readonly IFileSystemService _fileSystem;
 		private readonly ILogger _logger;
 
 		public string Action => "REPO_REMOVE";
 
 		// Constructor
-		public RepoRemoveHandler(PhotinoWindow window, IRepositoryStore repoStore, IFileSystemService fileSystem, ILogger logger)
+		public RepoRemoveHandler(PhotinoWindow window, IRepositoryStore repoStore, IRepositoryWatcher repoWatcher, IFileSystemService fileSystem, ILogger logger)
 		{
 			_window = window;
 			_repoStore = repoStore;
+			_repoWatcher = repoWatcher;
 			_fileSystem = fileSystem;
 			_logger = logger;
 		}
@@ -34,6 +36,9 @@ namespace ParekGIT.Bridge.Handlers
 
 			// Delete from database
 			await _repoStore.DeleteRepositoryAsync(repoPath);
+
+			// Release watcher if watched
+			_repoWatcher.StopWatching(repoPath);
 
 			// Delete from drive
 			bool localDeleteFailed = false;

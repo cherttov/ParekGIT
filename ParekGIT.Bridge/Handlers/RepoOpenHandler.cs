@@ -44,6 +44,7 @@ namespace ParekGIT.Bridge.Handlers
 			if (!_fileSystem.DirectoryExists(repoPath) || repo == null)
 			{
 				await _repoStore.UpdateRepositoryValidStateAsync(repoPath, false);
+				_repoWatcher.StopWatching();
 
 				// Make an IPC message that path is missing to resolve
 				var missingResponse = IpcMessage.Create("REPO_PATH_MISSING", new { repoPath });
