@@ -79,30 +79,31 @@ namespace ParekGIT.Core.Services
 		// ======================== Delete/RecycleBin ========================
 		public async Task MoveDirectoryToRecycleBinAsync(string path)
 		{
-			var directory = new DirectoryInfo(path);
-
-			// Strip Read-Only attributes
-			directory.Attributes = FileAttributes.Normal;
-			foreach (var info in directory.GetFileSystemInfos("*", System.IO.SearchOption.AllDirectories))
-			{
-				try
-				{
-					info.Attributes = FileAttributes.Normal;
-				}
-				catch (UnauthorizedAccessException) { }
-			}
-
 			// Match OS and delete accordingly
 			if (OperatingSystem.IsWindows())
 			{
-				FileSystem.DeleteDirectory(
-					path,
-					UIOption.OnlyErrorDialogs,
-					RecycleOption.SendToRecycleBin);
+				await Task.Run(() =>
+				{
+					var directory = new DirectoryInfo(path);
+
+					// Strip Read-Only attributes
+					directory.Attributes = FileAttributes.Normal;
+					foreach (var info in directory.GetFileSystemInfos("*", System.IO.SearchOption.AllDirectories))
+					{
+						try
+						{
+							info.Attributes = FileAttributes.Normal;
+						}
+						catch (UnauthorizedAccessException) { }
+					}
+
+					FileSystem.DeleteDirectory(path, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin);
+				});
+				
 			}
 			else if (OperatingSystem.IsMacOS())
 			{
-				string escapedPath = path.Replace("\"", "\\\"");
+				string escapedPath = path.Replace("\\", "\\\\").Replace("\"", "\\\"");
 				await Cli.Wrap("osascript")
 					.WithArguments(["-e", $"tell application \"Finder\" to delete POSIX file \"{escapedPath}\""])
 					.ExecuteAsync();
