@@ -39,11 +39,12 @@ namespace ParekGIT.Core.Services
 			await _writeLock.WaitAsync();
 			try
 			{
-				string logFile = Path.Combine(_logDirectory, $"parekgit-{DateTime.UtcNow:yyyy-MM-dd}.log");
+				DateTime now = DateTime.UtcNow;
+				string logFile = Path.Combine(_logDirectory, $"parekgit-{now:yyyy-MM-dd}.log");
 
 				if (File.Exists(logFile) && new FileInfo(logFile).Length > MaxLogFileSizeBytes)
 				{
-					string backupFile = Path.Combine(_logDirectory, $"parekgit-{DateTime.UtcNow:yyyy-MM-dd}_{DateTime.UtcNow:HHmmss}.bak");
+					string backupFile = Path.Combine(_logDirectory, $"parekgit-{now:yyyy-MM-dd}_{now:HHmmss}.bak");
 					File.Move(logFile, backupFile);
 				}
 
