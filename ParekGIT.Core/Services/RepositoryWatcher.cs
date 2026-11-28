@@ -7,9 +7,12 @@ namespace ParekGIT.Core.Services
 	internal sealed class RepositoryWatcher : IRepositoryWatcher
 	{
 		private readonly ILogger _logger;
-		private FileSystemWatcher? _watcher;
+		private readonly Lock _syncLock = new();
 		private readonly Timer _debounceTimer;
+
+		private FileSystemWatcher? _watcher;
 		private string _currentRepoPath = string.Empty;
+		private bool _disposed;
 
 		public event EventHandler<string>? OnFilesChanged;
 
@@ -24,19 +27,48 @@ namespace ParekGIT.Core.Services
 
 		public void Dispose()
 		{
-			if (_watcher != null)
+			lock (_syncLock)
 			{
-				_watcher.EnableRaisingEvents = false;
-				_watcher.Dispose();
-			}
+				if (_disposed)
+					return;
+				_disposed = true;
 
-			_debounceTimer?.Dispose();
+				StopWatcherInternal();
+				_debounceTimer.Dispose();
+			}
 		}
 
 		// Public methods
 		public void WatchRepository(string repoPath)
 		{
-			StopWatching();
+			lock (_syncLock)
+			{
+				if (_disposed)
+					return;
+
+				StopWatcherInternal();
+
+				if (string.IsNullOrWhiteSpace(repoPath) || !Directory.Exists(repoPath))
+					return;
+
+				StartWatcherInternal(repoPath);
+			}
+		}
+
+		public void StopWatching()
+		{
+			lock (_syncLock)
+			{
+				if (_disposed)
+					return;
+
+				StopWatcherInternal();
+			}
+		}
+
+		// Private methods
+		private void StartWatcherInternal(string repoPath)
+		{
 			_currentRepoPath = repoPath;
 
 			_watcher = new FileSystemWatcher(repoPath)
@@ -54,9 +86,11 @@ namespace ParekGIT.Core.Services
 			_watcher.EnableRaisingEvents = true;
 		}
 
-		public void StopWatching()
+		private void StopWatcherInternal()
 		{
-			_debounceTimer.Stop();
+			if (!_disposed)
+				_debounceTimer.Stop();
+
 			_currentRepoPath = string.Empty;
 
 			if (_watcher != null)
@@ -72,28 +106,59 @@ namespace ParekGIT.Core.Services
 			}
 		}
 
-		// Private methods
 		private void OnFileActivity(object sender, FileSystemEventArgs e)
 		{
-			if (e.FullPath.EndsWith($"{Path.DirectorySeparatorChar}.git", PathHelper.Comparison)) return;
+			if (IsInsideGitDirectory(e.FullPath))
+				return;
 
-			_debounceTimer.Stop();
-			_debounceTimer.Start();
+			lock (_syncLock)
+			{
+				if (_disposed || !ReferenceEquals(sender, _watcher) || string.IsNullOrEmpty(_currentRepoPath))
+					return;
+
+				_debounceTimer.Stop();
+				_debounceTimer.Start();
+			}
 		}
 
 		private void OnWatcherError(object sender, ErrorEventArgs e)
 		{
-			_ = _logger.LogWarningAsync($"FileSystemWatcher error on '{_currentRepoPath}' (likely buffer overflow)");
+			string repoPath;
+			lock (_syncLock)
+			{
+				if (_disposed || !ReferenceEquals(sender, _watcher) || string.IsNullOrEmpty(_currentRepoPath))
+					return;
 
-			if (!string.IsNullOrEmpty(_currentRepoPath))
-				WatchRepository(_currentRepoPath);
+				repoPath = _currentRepoPath;
+				StopWatcherInternal();
+
+				if (Directory.Exists(repoPath))
+					StartWatcherInternal(repoPath);
+			}
+
+			_ = _logger.LogWarningAsync($"FileSystemWatcher error on '{repoPath}': {e.GetException().Message}");
 		}
 
 		private void TimerElapsed()
 		{
-			string repoPath = _currentRepoPath;
-			if (!string.IsNullOrEmpty(repoPath))
-				OnFilesChanged?.Invoke(this, repoPath);
+			string repoPath;
+			lock (_syncLock)
+			{
+				if (_disposed || string.IsNullOrEmpty(_currentRepoPath))
+					return;
+
+				repoPath = _currentRepoPath;
+			}
+
+			OnFilesChanged?.Invoke(this, repoPath);
+		}
+
+		// Private helpers
+		private static bool IsInsideGitDirectory(string fullPath)
+		{
+			string gitSegment = $"{Path.DirectorySeparatorChar}.git{Path.DirectorySeparatorChar}";
+			string gitSuffix = $"{Path.DirectorySeparatorChar}.git";
+			return fullPath.Contains(gitSegment, PathHelper.Comparison) || fullPath.EndsWith(gitSuffix, PathHelper.Comparison);
 		}
 	}
 }
