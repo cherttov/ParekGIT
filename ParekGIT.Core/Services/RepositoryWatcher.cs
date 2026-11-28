@@ -66,6 +66,17 @@ namespace ParekGIT.Core.Services
 			}
 		}
 
+		public void StopWatching(string repoPath)
+		{
+			lock (_syncLock)
+			{
+				if (_disposed || !PathHelper.AreEqual(_currentRepoPath, repoPath))
+					return;
+
+				StopWatcherInternal();
+			}
+		}
+
 		// Private methods
 		private void StartWatcherInternal(string repoPath)
 		{
