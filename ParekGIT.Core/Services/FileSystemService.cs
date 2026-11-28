@@ -76,6 +76,9 @@ namespace ParekGIT.Core.Services
 		public async Task<long> GetFileSizeAsync(string path) =>
 			await Task.Run(() => new FileInfo(path).Length);
 
+		public async Task<DateTime> GetDirectoryLastAccessTimeUtcAsync(string path) =>
+			await Task.Run(() => Directory.GetLastAccessTimeUtc(path));
+
 		// ======================== Delete/RecycleBin ========================
 		public async Task MoveDirectoryToRecycleBinAsync(string path)
 		{
