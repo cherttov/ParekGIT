@@ -22,18 +22,22 @@ namespace ParekGIT.Core.Services
 			_debounceTimer.Elapsed += (sender, e) => TimerElapsed();
 		}
 
-		public void WatchRepository(string repoPath)
+		public void Dispose()
 		{
-			_debounceTimer.Stop();
-
-			_currentRepoPath = repoPath;
-
-			// Dispose of existing watcher
 			if (_watcher != null)
 			{
 				_watcher.EnableRaisingEvents = false;
 				_watcher.Dispose();
 			}
+
+			_debounceTimer?.Dispose();
+		}
+
+		// Public methods
+		public void WatchRepository(string repoPath)
+		{
+			StopWatching();
+			_currentRepoPath = repoPath;
 
 			_watcher = new FileSystemWatcher(repoPath)
 			{
@@ -47,10 +51,28 @@ namespace ParekGIT.Core.Services
 			_watcher.Deleted += OnFileActivity;
 			_watcher.Renamed += OnFileActivity;
 			_watcher.Error += OnWatcherError;
-
 			_watcher.EnableRaisingEvents = true;
 		}
 
+		public void StopWatching()
+		{
+			_debounceTimer.Stop();
+			_currentRepoPath = string.Empty;
+
+			if (_watcher != null)
+			{
+				_watcher.EnableRaisingEvents = false;
+				_watcher.Changed -= OnFileActivity;
+				_watcher.Created -= OnFileActivity;
+				_watcher.Deleted -= OnFileActivity;
+				_watcher.Renamed -= OnFileActivity;
+				_watcher.Error -= OnWatcherError;
+				_watcher.Dispose();
+				_watcher = null;
+			}
+		}
+
+		// Private methods
 		private void OnFileActivity(object sender, FileSystemEventArgs e)
 		{
 			if (e.FullPath.Contains($"{Path.DirectorySeparatorChar}.git", PathHelper.Comparison)) return;
@@ -69,18 +91,9 @@ namespace ParekGIT.Core.Services
 
 		private void TimerElapsed()
 		{
-			OnFilesChanged?.Invoke(this, _currentRepoPath);
-		}
-
-		public void Dispose()
-		{
-			if (_watcher != null)
-			{
-				_watcher.EnableRaisingEvents = false;
-				_watcher.Dispose();
-			}
-
-			_debounceTimer?.Dispose();
+			string repoPath = _currentRepoPath;
+			if (!string.IsNullOrEmpty(repoPath))
+				OnFilesChanged?.Invoke(this, repoPath);
 		}
 	}
 }
