@@ -9,18 +9,16 @@ namespace ParekGIT.Bridge.Handlers
 	internal sealed class RepoFetchHandler : IMessageHandler
 	{
 		private readonly PhotinoWindow _window;
-		private readonly IGitSyncService _syncStatus;
-		private readonly IGitStatusService _statusService;
+		private readonly IGitSyncService _syncService;
 		private readonly IRemoteSyncNotifier _syncNotifier;
 
 		public string Action => "REPO_FETCH";
 
 		// Constructor
-		public RepoFetchHandler(PhotinoWindow window, IGitSyncService syncStatus, IGitStatusService statusService, IRemoteSyncNotifier syncNotifier)
+		public RepoFetchHandler(PhotinoWindow window, IGitSyncService syncService, IRemoteSyncNotifier syncNotifier)
 		{
 			_window = window;
-			_syncStatus = syncStatus;
-			_statusService = statusService;
+			_syncService = syncService;
 			_syncNotifier = syncNotifier;
 		}
 
@@ -28,11 +26,8 @@ namespace ParekGIT.Bridge.Handlers
 		{
 			string repoPath = payload.GetRequiredString("repoPath");
 
-			await _syncStatus.FetchRepositoryAsync(repoPath);
-
-			int commitsBehind = await _statusService.GetCommitsBehindAsync(repoPath);
-			int commitsAhead = await _statusService.GetCommitsAheadAsync(repoPath);
-			_syncNotifier.NotifyCommitsBehind(repoPath, commitsBehind, commitsAhead);
+			await _syncService.FetchRepositoryAsync(repoPath);
+			await _syncNotifier.NotifySyncStatusAsync(repoPath);
 
 			// Response
 			_window.SendIpc("REPO_FETCHED", new { success = true });

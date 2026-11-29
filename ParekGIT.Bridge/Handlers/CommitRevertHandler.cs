@@ -1,7 +1,5 @@
 ﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
-using ParekGIT.Core.Models;
-using ParekGIT.Data.Interfaces;
 using Photino.NET;
 using System.Text.Json;
 using ParekGIT.Bridge.Ipc;
@@ -11,23 +9,16 @@ namespace ParekGIT.Bridge.Handlers
 	internal sealed class CommitRevertHandler : IMessageHandler
 	{
 		private readonly PhotinoWindow _window;
-		private readonly IRepositoryStore _repoStore;
 		private readonly IGitHistoryService _historyService;
-		private readonly IGitStatusService _statusService;
-		private readonly IGitSyncService _syncService;
 		private readonly IRemoteSyncNotifier _syncNotifier;
 
 		public string Action => "COMMIT_REVERT";
 
 		// Constructor
-		public CommitRevertHandler(PhotinoWindow window, IRepositoryStore repoStore, IGitHistoryService historyService,
-			IGitStatusService statusService, IGitSyncService syncService, IRemoteSyncNotifier syncNotifier)
+		public CommitRevertHandler(PhotinoWindow window, IGitHistoryService historyService, IRemoteSyncNotifier syncNotifier)
 		{
 			_window = window;
-			_repoStore = repoStore;
 			_historyService = historyService;
-			_statusService = statusService;
-			_syncService = syncService;
 			_syncNotifier = syncNotifier;
 		}
 
@@ -37,19 +28,7 @@ namespace ParekGIT.Bridge.Handlers
 			string commitHash = payload.GetRequiredString("commitHash");
 
 			await _historyService.RevertCommitAsync(repoPath, commitHash);
-
-			// Refresh remote sync status
-			GitRepository repo = await _repoStore.GetRepositoryAsync(repoPath)
-				?? throw new InvalidOperationException($"Repository not found for path: {repoPath}");
-
-			if (!string.IsNullOrEmpty(repo.RemoteUrl))
-			{
-				await _syncService.FetchRepositoryAsync(repoPath);
-
-				int commitsBehind = await _statusService.GetCommitsBehindAsync(repoPath);
-				int commitsAhead = await _statusService.GetCommitsAheadAsync(repoPath);
-				_syncNotifier.NotifyCommitsBehind(repoPath, commitsBehind, commitsAhead);
-			}
+			await _syncNotifier.RefreshRemoteSyncStatusAsync(repoPath);
 
 			// Response
 			_window.SendIpc("COMMIT_REVERTED", new { success = true });
