@@ -1,4 +1,4 @@
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Bridge.Ipc.Models;
 using ParekGIT.Core.Interfaces;
 using Photino.NET;
@@ -19,7 +19,8 @@ namespace ParekGIT.Bridge.Ipc
 
 		public void RegisterHandler(IMessageHandler handler)
 		{
-			_handlers[handler.Action] = handler;
+			if (!_handlers.TryAdd(handler.Action, handler))
+				throw new InvalidOperationException($"Duplicate IPC handler registered for action '{handler.Action}'.");
 		}
 
 		public async void HandleMessage(object sender, WebMessageReceivedEventArgs e)
@@ -44,25 +45,14 @@ namespace ParekGIT.Bridge.Ipc
 					await _logger.LogWarningAsync(warning);
 					Console.WriteLine(warning);
 
-					var unknownActionError = new IpcMessage
-					{
-						Action = "APP_ERROR",
-						Payload = JsonSerializer.SerializeToElement(new { message = warning })
-					};
-					window.SendWebMessage(JsonSerializer.Serialize(unknownActionError));
+					window.SendIpcError(warning);
 				}
 			}
 			catch (Exception ex)
 			{
 				await _logger.LogErrorAsync("Failed to process IPC Message", ex);
 				Console.WriteLine($"Failed to process IPC Message: {ex.Message}");
-
-				var error = new IpcMessage
-				{
-					Action = "APP_ERROR",
-					Payload = JsonSerializer.SerializeToElement(new { message = ex.Message })
-				};
-				window.SendWebMessage(JsonSerializer.Serialize(error));
+				window.SendIpcError(ex.Message);
 			}
 		}
 	}
