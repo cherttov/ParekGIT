@@ -1,5 +1,5 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
+using ParekGIT.Bridge.Ipc;
 using ParekGIT.Core.Interfaces;
 using ParekGIT.Core.Models;
 using Photino.NET;
@@ -23,25 +23,18 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-							  ?? throw new IpcPayloadException("repoPath");
+			string repoPath = payload.GetRequiredString("repoPath");
+			string branchName = payload.GetRequiredString("branchName");
 
-			string branchName = payload.GetProperty("branchName").GetString()
-								?? throw new IpcPayloadException("branchName");
-
-			// Create new branch
+			// Create new branch (with checkout)
 			await _branchService.CreateBranchAsync(repoPath, branchName);
-
-			// Checkout new branch
-			await _branchService.CheckoutBranchAsync(repoPath, branchName, isRemote: false);
 
 			// Update displayed list
 			IEnumerable<GitBranch> branches = await _branchService.GetBranchesAsync(repoPath);
 			GitBranch branch = branches.FirstOrDefault(b => b.IsCurrent == true)!;
 
 			// Response
-			var response = IpcMessage.Create("BRANCH_CHECKED_OUT", new { branch, branches });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("BRANCH_CHECKED_OUT", new { branch, branches });
 		}
 	}
 }

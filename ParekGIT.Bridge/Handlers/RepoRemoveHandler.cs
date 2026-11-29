@@ -1,9 +1,9 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using ParekGIT.Data.Interfaces;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -29,10 +29,8 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-				?? throw new IpcPayloadException("repoPath");
-
-			bool deleteLocal = payload.GetProperty("deleteLocal").GetBoolean();
+			string repoPath = payload.GetRequiredString("repoPath");
+			bool deleteLocal = payload.GetOptionalBool("deleteLocal", false);
 
 			// Delete from database
 			await _repoStore.DeleteRepositoryAsync(repoPath);
@@ -71,13 +69,12 @@ namespace ParekGIT.Bridge.Handlers
 			}
 
 			// Response
-			var response = IpcMessage.Create("REPO_REMOVED", new
+			_window.SendIpc("REPO_REMOVED", new
 			{
 				repoPath,
 				localDeleteFailed,
 				localDeleteError
 			});
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
 		}
 	}
 }

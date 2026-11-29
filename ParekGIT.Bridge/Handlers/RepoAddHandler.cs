@@ -1,11 +1,11 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using ParekGIT.Core.Models;
 using ParekGIT.Data.Interfaces;
 using Photino.NET;
 using System.Text.Json;
 using ParekGIT.Core.Helpers;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -29,8 +29,7 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-				?? throw new IpcPayloadException("repoPath");
+			string repoPath = payload.GetRequiredString("repoPath");
 
 			// Normalize path
 			repoPath = PathHelper.Normalize(repoPath);
@@ -63,8 +62,7 @@ namespace ParekGIT.Bridge.Handlers
 			await _repoStore.UpsertRepositoryAsync(repo);
 
 			// Response
-			var response = IpcMessage.Create("REPO_ADDED", new { repo });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("REPO_ADDED", new { repo });
 		}
 	}
 }

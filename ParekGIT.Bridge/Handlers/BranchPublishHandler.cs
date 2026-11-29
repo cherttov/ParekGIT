@@ -1,8 +1,8 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -22,15 +22,13 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-							  ?? throw new IpcPayloadException("repoPath");
+			string repoPath = payload.GetRequiredString("repoPath");
 
 			// branchName not required as "IGitSyncService.PushAsync()" always targets currently checked out branch
 			await _syncService.PushAsync(repoPath);
 
 			// Response
-			var response = IpcMessage.Create("BRANCH_PUBLISHED", new { success = true });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("BRANCH_PUBLISHED", new { success = true });
 		}
 	}
 }

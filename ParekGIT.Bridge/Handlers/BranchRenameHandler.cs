@@ -1,9 +1,9 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using Photino.NET;
 using System.Text.Json;
 using ParekGIT.Data.Interfaces;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -25,26 +25,20 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-							  ?? throw new IpcPayloadException("repoPath");
-
-			string oldName = payload.GetProperty("oldName").GetString()
-							  ?? throw new IpcPayloadException("oldName");
-
-			string newName = payload.GetProperty("newName").GetString()
-							  ?? throw new IpcPayloadException("newName");
+			string repoPath = payload.GetRequiredString("repoPath");
+			string oldName = payload.GetRequiredString("oldName");
+			string newName = payload.GetRequiredString("newName");
 
 			await _branchService.RenameBranchAsync(repoPath, oldName, newName);
 			await _todoStore.RenameBranchTodosAsync(repoPath, oldName, newName);
 
 			// Response
-			var response = IpcMessage.Create("BRANCH_RENAMED", new
+			_window.SendIpc("BRANCH_RENAMED", new
 			{
 				repoPath,
 				oldName,
 				newName
 			});
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
 		}
 	}
 }

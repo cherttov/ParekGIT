@@ -1,8 +1,8 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -22,20 +22,14 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-							  ?? throw new IpcPayloadException("repoPath");
+			string repoPath = payload.GetRequiredString("repoPath");
+			string commitHash = payload.GetRequiredString("commitHash");
+			string filePath = payload.GetRequiredString("filePath");
 
-			string commitHash = payload.GetProperty("commitHash").GetString()
-							  ?? throw new IpcPayloadException("commitHash");
-
-			string filePath = payload.GetProperty("filePath").GetString()
-							  ?? throw new IpcPayloadException("filePath");
-
-			string diffText = await _statusService.GetHistoryFileDiffAsync(repoPath, commitHash, filePath);
+			var diffText = await _statusService.GetHistoryFileDiffAsync(repoPath, commitHash, filePath);
 
 			// Response
-			var response = IpcMessage.Create("COMMIT_FILE_DIFF_LOADED", new { diffText });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("COMMIT_FILE_DIFF_LOADED", new { diffText });
 		}
 	}
 }

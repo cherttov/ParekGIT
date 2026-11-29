@@ -1,9 +1,9 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using ParekGIT.Core.Models;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -26,12 +26,11 @@ namespace ParekGIT.Bridge.Handlers
 			GitConfigInfo globalConfig = await _configService.GetGlobalConfigAsync(null);
 
 			// Response
-			var response = IpcMessage.Create("CONFIG_GLOBAL_LOADED", new
+			_window.SendIpc("CONFIG_GLOBAL_LOADED", new
 			{
 				globalName = globalConfig.Name,
 				globalEmail = globalConfig.Email
 			});
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
 		}
 	}
 }

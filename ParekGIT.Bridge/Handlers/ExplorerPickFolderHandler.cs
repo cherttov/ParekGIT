@@ -1,7 +1,7 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -24,14 +24,12 @@ namespace ParekGIT.Bridge.Handlers
 			if (selectedDir != null && selectedDir.Length > 0)
 			{
 				// Response (success)
-				var response = IpcMessage.Create("EXPLORER_FOLDER_PICKED", new { path = selectedDir[0] });
-				_window.SendWebMessage(JsonSerializer.Serialize(response));
+				_window.SendIpc("EXPLORER_FOLDER_PICKED", new { path = selectedDir[0] });
 			}
 			else
 			{
 				// Response (cancel)
-				var response = IpcMessage.Create("EXPLORER_FOLDER_CANCELED", new { });
-				_window.SendWebMessage(JsonSerializer.Serialize(response));
+				_window.SendIpc("EXPLORER_FOLDER_CANCELED", new { });
 			}
 			return Task.CompletedTask;
 		}

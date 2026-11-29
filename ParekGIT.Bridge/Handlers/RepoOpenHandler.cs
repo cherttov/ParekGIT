@@ -1,12 +1,11 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using ParekGIT.Core.Models;
-using ParekGIT.Data.Models;
 using Photino.NET;
 using System.Text.Json;
 using ParekGIT.Core.Helpers;
 using ParekGIT.Data.Interfaces;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -35,8 +34,7 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-							  ?? throw new IpcPayloadException("repoPath");
+			string repoPath = payload.GetRequiredString("repoPath");
 
 			var repo = await _repoStore.GetRepositoryAsync(repoPath);
 
@@ -47,8 +45,7 @@ namespace ParekGIT.Bridge.Handlers
 				_repoWatcher.StopWatching();
 
 				// Make an IPC message that path is missing to resolve
-				var missingResponse = IpcMessage.Create("REPO_PATH_MISSING", new { repoPath });
-				_window.SendWebMessage(JsonSerializer.Serialize(missingResponse));
+				_window.SendIpc("REPO_PATH_MISSING", new { repoPath });
 				return;
 			}
 
@@ -71,13 +68,7 @@ namespace ParekGIT.Bridge.Handlers
 			});
 
 			// Response
-			var response = IpcMessage.Create("REPO_OPENED", new
-			{
-				repo,
-				branch,
-				branches
-			});
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("REPO_OPENED", new { repo, branch, branches });
 		}
 	}
 }

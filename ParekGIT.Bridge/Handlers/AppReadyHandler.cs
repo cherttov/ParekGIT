@@ -1,11 +1,11 @@
 ﻿using ParekGIT.Bridge.Interfaces;
-using ParekGIT.Bridge.Models;
 using ParekGIT.Core.Interfaces;
 using ParekGIT.Core.Models;
 using ParekGIT.Data.Models;
 using Photino.NET;
 using System.Text.Json;
 using ParekGIT.Data.Interfaces;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -54,13 +54,12 @@ namespace ParekGIT.Bridge.Handlers
 			var themes = await _themeStore.LoadThemesAsync();
 
 			// Response
-			var response = IpcMessage.Create("APP_INITIALIZED", new
+			_window.SendIpc("APP_INITIALIZED", new
 			{
 				repositories,
 				settings,
 				themes
 			});
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
 		}
 	}
 }

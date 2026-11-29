@@ -1,8 +1,8 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -22,20 +22,14 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-							  ?? throw new IpcPayloadException("repoPath");
-
-			string sourceBranch = payload.GetProperty("sourceBranch").GetString()
-							  ?? throw new IpcPayloadException("sourceBranch");
-
-			string targetBranch = payload.GetProperty("targetBranch").GetString()
-							  ?? throw new IpcPayloadException("targetBranch");
+			string repoPath = payload.GetRequiredString("repoPath");
+			string sourceBranch = payload.GetRequiredString("sourceBranch");
+			string targetBranch = payload.GetRequiredString("targetBranch");
 
 			await _branchService.MergeBranchesAsync(repoPath, sourceBranch, targetBranch);
 
 			// Response
-			var response = IpcMessage.Create("BRANCH_MERGED", new { success = true });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("BRANCH_MERGED", new { success = true });
 		}
 	}
 }

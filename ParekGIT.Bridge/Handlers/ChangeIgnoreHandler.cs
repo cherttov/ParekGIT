@@ -3,6 +3,7 @@ using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -22,14 +23,9 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-				?? throw new IpcPayloadException("repoPath");
-
-			string filePath = payload.GetProperty("filePath").GetString()
-				?? throw new IpcPayloadException("filePath");
-
-			string ignoreType = payload.GetProperty("ignoreType").GetString()
-				?? throw new IpcPayloadException("ignoreType");
+			string repoPath = payload.GetRequiredString("repoPath");
+			string filePath = payload.GetRequiredString("filePath");
+			string ignoreType = payload.GetRequiredString("ignoreType");
 
 			switch (ignoreType)
 			{
@@ -49,8 +45,7 @@ namespace ParekGIT.Bridge.Handlers
 			}
 
 			// Response
-			var response = IpcMessage.Create("CHANGE_IGNORED", new { repoPath });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("CHANGE_IGNORED", new { repoPath });
 		}
 	}
 }

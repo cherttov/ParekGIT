@@ -1,5 +1,5 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
+using ParekGIT.Bridge.Ipc;
 using ParekGIT.Core.Interfaces;
 using ParekGIT.Core.Models;
 using Photino.NET;
@@ -23,23 +23,15 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-							  ?? throw new IpcPayloadException("repoPath");
-
-			string branchName = payload.GetProperty("branchName").GetString()
-								?? throw new IpcPayloadException("branchName");
-
-			int skip = payload.TryGetProperty("skip", out var skipProperty) && skipProperty.TryGetInt32(out int parsedSkip)
-				? parsedSkip : 0;
-
-			int take = payload.TryGetProperty("take", out var takeProperty) && takeProperty.TryGetInt32(out int parsedTake)
-				? parsedTake : 50;
+			string repoPath = payload.GetRequiredString("repoPath");
+			string branchName = payload.GetRequiredString("branchName");
+			int skip = payload.GetOptionalInt("skip", 0);
+			int take = payload.GetOptionalInt("take", 50);
 
 			IEnumerable<GitCommit> commits = await _historyService.GetBranchHistoryAsync(repoPath, branchName, skip, take);
 
 			// Response
-			var response = IpcMessage.Create(skip > 0 ? "BRANCH_HISTORY_APPENDED" : "BRANCH_HISTORY_LOADED", new { commits });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc(skip > 0 ? "BRANCH_HISTORY_APPENDED" : "BRANCH_HISTORY_LOADED", new { commits });
 		}
 	}
 }

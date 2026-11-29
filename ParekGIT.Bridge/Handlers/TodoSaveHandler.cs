@@ -1,9 +1,9 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Data.Models;
 using Photino.NET;
 using System.Text.Json;
 using ParekGIT.Data.Interfaces;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -23,21 +23,17 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-							  ?? throw new IpcPayloadException("repoPath");
-
-			string branchName = payload.GetProperty("branchName").GetString()
-								?? throw new IpcPayloadException("branchName");
-
+			string repoPath = payload.GetRequiredString("repoPath");
+			string branchName = payload.GetRequiredString("branchName");
+								 
 			JsonSerializerOptions options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-			List<TodoItem> newTodos = payload.GetProperty("todos").Deserialize<List<TodoItem>>(options)
+			List<TodoItem> newTodos = payload.GetRequiredProperty("todos").Deserialize<List<TodoItem>>(options)
 				?? new List<TodoItem>();
 
 			await _todoStore.SaveBranchTodosAsync(repoPath, branchName, newTodos);
 
 			// Response
-			var response = IpcMessage.Create("TODO_SAVED", new { success = true });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("TODO_SAVED", new { success = true });
 		}
 	}
 }

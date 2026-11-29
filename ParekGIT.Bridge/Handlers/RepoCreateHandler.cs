@@ -5,6 +5,7 @@ using ParekGIT.Core.Models;
 using ParekGIT.Data.Interfaces;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -34,8 +35,7 @@ namespace ParekGIT.Bridge.Handlers
 			await _repoStore.UpsertRepositoryAsync(repo);
 
 			// Response
-			var response = IpcMessage.Create("REPO_CREATED", new { repo });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("REPO_CREATED", new { repo });
 		}
 	}
 }

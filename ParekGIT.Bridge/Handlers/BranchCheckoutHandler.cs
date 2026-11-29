@@ -1,5 +1,5 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
+using ParekGIT.Bridge.Ipc;
 using ParekGIT.Core.Interfaces;
 using ParekGIT.Core.Models;
 using Photino.NET;
@@ -23,13 +23,9 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-							  ?? throw new IpcPayloadException("repoPath");
-
-			string branchName = payload.GetProperty("branchName").GetString()
-								?? throw new IpcPayloadException("branchName");
-
-			bool isRemote = payload.GetProperty("isRemote").GetBoolean();
+			string repoPath = payload.GetRequiredString("repoPath");
+			string branchName = payload.GetRequiredString("branchName");
+			bool isRemote = payload.GetOptionalBool("isRemote");
 
 			// Change branch in git
 			await _branchService.CheckoutBranchAsync(repoPath, branchName, isRemote);
@@ -39,12 +35,7 @@ namespace ParekGIT.Bridge.Handlers
 			GitBranch branch = branches.FirstOrDefault(b => b.IsCurrent == true)!;
 
 			// Response
-			var response = IpcMessage.Create("BRANCH_CHECKED_OUT", new
-			{
-				branch,
-				branches
-			});
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("BRANCH_CHECKED_OUT", new { branch, branches });
 		}
 	}
 }

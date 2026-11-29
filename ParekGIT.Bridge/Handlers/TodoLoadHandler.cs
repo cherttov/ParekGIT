@@ -1,9 +1,9 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Data.Interfaces;
 using ParekGIT.Data.Models;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -23,17 +23,13 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-							  ?? throw new IpcPayloadException("repoPath");
-
-			string branchName = payload.GetProperty("branchName").GetString()
-								?? throw new IpcPayloadException("branchName");
-
+			string repoPath = payload.GetRequiredString("repoPath");
+			string branchName = payload.GetRequiredString("branchName");
+								 
 			IEnumerable<TodoItem> todos = await _todoStore.GetBranchTodosAsync(repoPath, branchName);
 
 			// Response
-			var response = IpcMessage.Create("TODO_LOADED", new { todos });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("TODO_LOADED", new { todos });
 		}
 	}
 }

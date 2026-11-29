@@ -1,8 +1,8 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -22,17 +22,13 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-				?? throw new IpcPayloadException("repoPath");
-
-			string filePath = payload.GetProperty("filePath").GetString()
-				?? throw new IpcPayloadException("filePath");
+			string repoPath = payload.GetRequiredString("repoPath");
+			string filePath = payload.GetRequiredString("filePath");
 
 			await _workingTreeService.DiscardChangeAsync(repoPath, filePath);
 
 			// Response
-			var response = IpcMessage.Create("CHANGE_DISCARDED", new { success = true });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("CHANGE_DISCARDED", new { success = true });
 		}
 	}
 }

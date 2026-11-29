@@ -4,6 +4,7 @@ using ParekGIT.Data.Interfaces;
 using ParekGIT.Data.Models;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -36,8 +37,7 @@ namespace ParekGIT.Bridge.Handlers
 			});
 
 			// Response
-			var response = IpcMessage.Create("SETTINGS_SAVED", new { settings });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("SETTINGS_SAVED", new { settings });
 		}
 	}
 }

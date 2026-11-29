@@ -1,8 +1,8 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -22,17 +22,13 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-				?? throw new IpcPayloadException("repoPath");
-
-			string selector = payload.GetProperty("selector").GetString()
-				?? throw new IpcPayloadException("selector");
+			string repoPath = payload.GetRequiredString("repoPath");
+			string selector = payload.GetRequiredString("selector");
 
 			await _stashService.StashPopAsync(repoPath, selector);
 
 			// Response
-			var response = IpcMessage.Create("STASH_POPPED", new { success = true });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("STASH_POPPED", new { success = true });
 		}
 	}
 }

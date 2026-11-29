@@ -1,11 +1,11 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using ParekGIT.Core.Models;
 using ParekGIT.Data.Interfaces;
 using Photino.NET;
 using System.Text.Json;
 using ParekGIT.Core.Helpers;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -27,13 +27,9 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoUrl = payload.GetProperty("repoUrl").GetString()
-				?? throw new IpcPayloadException("repoUrl");
-
-			bool asLocal = payload.GetProperty("asLocal").GetBoolean();
-
-			string parentPath = payload.GetProperty("localPath").GetString()
-				?? throw new IpcPayloadException("localPath");
+			string repoUrl = payload.GetRequiredString("repoUrl");
+			bool asLocal = payload.GetOptionalBool("asLocal");
+			string parentPath = payload.GetRequiredString("localPath");
 
 			// Get repo name & combine with passed path
 			string repoName = Path.GetFileNameWithoutExtension(repoUrl.TrimEnd('/').Split('/').Last());
@@ -53,8 +49,7 @@ namespace ParekGIT.Bridge.Handlers
 			await _repoStore.UpsertRepositoryAsync(repo);
 
 			// Response
-			var response = IpcMessage.Create("REPO_CLONED", new { repo });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("REPO_CLONED", new { repo });
 		}
 	}
 }

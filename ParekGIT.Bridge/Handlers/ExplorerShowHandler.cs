@@ -1,5 +1,5 @@
 ﻿using ParekGIT.Bridge.Interfaces;
-using ParekGIT.Bridge.Models;
+using ParekGIT.Bridge.Ipc;
 using ParekGIT.Core.Interfaces;
 using System.Diagnostics;
 using System.Text.Json;
@@ -22,10 +22,8 @@ namespace ParekGIT.Bridge.Handlers
 
 		public Task ExecuteAsync(JsonElement payload)
 		{
-			string rawPath = payload.GetProperty("path").GetString()
-				?? throw new IpcPayloadException("path");
-
-			if (string.IsNullOrEmpty(rawPath)) { return Task.CompletedTask; }
+			string rawPath = payload.GetRequiredString("path");
+			if (string.IsNullOrEmpty(rawPath)) return Task.CompletedTask;
 
 			if (rawPath == "%APP_DATA%")
 			{
@@ -36,7 +34,6 @@ namespace ParekGIT.Bridge.Handlers
 			}
 
 			string normalizedPath = Path.GetFullPath(rawPath);
-
 			if (!_fileSystem.DirectoryExists(normalizedPath)) return Task.CompletedTask;
 
 			if (OperatingSystem.IsLinux())

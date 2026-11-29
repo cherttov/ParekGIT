@@ -1,8 +1,8 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -22,17 +22,13 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string name = payload.GetProperty("name").GetString()
-							  ?? throw new IpcPayloadException("name");
-
-			string email = payload.GetProperty("email").GetString()
-							  ?? throw new IpcPayloadException("email");
+			string name = payload.GetRequiredString("name");
+			string email = payload.GetRequiredString("email");
 
 			await _configService.SaveGlobalConfigAsync(null, name, email);
 
 			// Response
-			var response = IpcMessage.Create("CONFIG_GLOBAL_SAVED", new { success = true });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("CONFIG_GLOBAL_SAVED", new { success = true });
 		}
 	}
 }

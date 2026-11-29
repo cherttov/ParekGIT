@@ -1,9 +1,9 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
+using ParekGIT.Bridge.Ipc;
 using ParekGIT.Core.Interfaces;
+using ParekGIT.Data.Interfaces;
 using Photino.NET;
 using System.Text.Json;
-using ParekGIT.Data.Interfaces;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -25,22 +25,14 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-							  ?? throw new IpcPayloadException("repoPath");
-
-			string branchName = payload.GetProperty("branchName").GetString()
-							  ?? throw new IpcPayloadException("branchName");
+			string repoPath = payload.GetRequiredString("repoPath");
+			string branchName = payload.GetRequiredString("branchName");
 
 			await _branchService.ForceDeleteBranchAsync(repoPath, branchName);
 			await _todoStore.DeleteBranchTodosAsync(repoPath, branchName);
 
 			// Response
-			var response = IpcMessage.Create("BRANCH_DELETED", new
-			{
-				repoPath,
-				branchName
-			});
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("BRANCH_DELETED", new { repoPath, branchName });
 		}
 	}
 }

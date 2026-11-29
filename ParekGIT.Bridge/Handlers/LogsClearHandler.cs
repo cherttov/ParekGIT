@@ -1,9 +1,9 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using Photino.NET;
 using System.Text.Json;
 using ParekGIT.Core.Helpers;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -58,8 +58,7 @@ namespace ParekGIT.Bridge.Handlers
 			}
 
 			// Response
-			var response = IpcMessage.Create("LOGS_CLEARED", new { deletedCount, failedCount });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("LOGS_CLEARED", new { deletedCount, failedCount });
 		}
 	}
 }

@@ -1,9 +1,9 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using ParekGIT.Core.Models;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -23,8 +23,7 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-							  ?? throw new IpcPayloadException("repoPath");
+			string repoPath = payload.GetRequiredString("repoPath");
 
 			Task<GitConfigInfo> localConfigTask = _configService.GetLocalConfigAsync(repoPath);
 			Task<GitConfigInfo> globalConfigTask = _configService.GetGlobalConfigAsync(null);
@@ -35,14 +34,13 @@ namespace ParekGIT.Bridge.Handlers
 			GitConfigInfo globalConfig = globalConfigTask.Result;
 
 			// Response
-			var response = IpcMessage.Create("CONFIG_LOCAL_LOADED", new
+			_window.SendIpc("CONFIG_LOCAL_LOADED", new
 			{
 				localName = localConfig.Name,
 				localEmail = localConfig.Email,
 				globalName = globalConfig.Name,
 				globalEmail = globalConfig.Email
 			});
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
 		}
 	}
 }

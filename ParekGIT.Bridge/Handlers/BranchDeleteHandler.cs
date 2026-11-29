@@ -1,9 +1,10 @@
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
+using ParekGIT.Bridge.Ipc;
 using ParekGIT.Bridge.Ipc.Models;
 using ParekGIT.Core.Interfaces;
+using ParekGIT.Data.Interfaces;
 using Photino.NET;
 using System.Text.Json;
-using ParekGIT.Data.Interfaces;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -25,13 +26,9 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-							  ?? throw new IpcPayloadException("repoPath");
-
-			string branchName = payload.GetProperty("branchName").GetString()
-							  ?? throw new IpcPayloadException("branchName");
-
-			bool isRemote = payload.TryGetProperty("isRemote", out var isRemoteProp) && isRemoteProp.GetBoolean();
+			string repoPath = payload.GetRequiredString("repoPath");
+			string branchName = payload.GetRequiredString("branchName");
+			bool isRemote = payload.GetOptionalBool("isRemote");
 
 			// Catch "not fully merged" exception
 			try
@@ -39,7 +36,8 @@ namespace ParekGIT.Bridge.Handlers
 				if (isRemote)
 				{
 					int slashIndex = branchName.IndexOf('/');
-					if (slashIndex < 0) { throw new IpcPayloadException("branchName", "expected '<remote>/<branch>' for a remote delete"); }
+					if (slashIndex < 0 || slashIndex == branchName.Length - 1)
+						throw new IpcPayloadException("branchName", "expected '<remote>/<branch>' for a remote delete");
 
 					await _branchService.DeleteRemoteBranchAsync(repoPath, branchName[..slashIndex], branchName[(slashIndex + 1)..]);
 				}
@@ -51,24 +49,17 @@ namespace ParekGIT.Bridge.Handlers
 			}
 			catch (Exception ex) when (ex.Message.Contains("not fully merged", StringComparison.OrdinalIgnoreCase))
 			{
-				// Request
-				var request = IpcMessage.Create("BRANCH_FORCE_DELETE_REQUESTED", new
-				{
+				// Request ("multiple" is temporary)
+				_window.SendIpc("BRANCH_FORCE_DELETE_REQUESTED", new {
 					branchName,
 					remoteBranchName = isRemote ? branchName : null,
 					unmergedCount = "multiple" // TEMPORARY
 				});
-				_window.SendWebMessage(JsonSerializer.Serialize(request));
 				return;
 			}
 
 			// Response
-			var response = IpcMessage.Create("BRANCH_DELETED", new
-			{
-				repoPath,
-				branchName
-			});
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("BRANCH_DELETED", new { repoPath, branchName });
 		}
 	}
 }

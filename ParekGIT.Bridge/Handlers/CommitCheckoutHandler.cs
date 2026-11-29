@@ -1,8 +1,8 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -22,17 +22,13 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-							  ?? throw new IpcPayloadException("repoPath");
-
-			string commitHash = payload.GetProperty("commitHash").GetString()
-							  ?? throw new IpcPayloadException("commitHash");
+			string repoPath = payload.GetRequiredString("repoPath");
+			string commitHash = payload.GetRequiredString("commitHash");
 
 			await _historyService.CheckoutCommitAsync(repoPath, commitHash);
 
 			// Response
-			var response = IpcMessage.Create("COMMIT_CHECKED_OUT", new { success = true });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("COMMIT_CHECKED_OUT", new { success = true });
 		}
 	}
 }

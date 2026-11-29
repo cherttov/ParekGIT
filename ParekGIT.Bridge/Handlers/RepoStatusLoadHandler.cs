@@ -1,9 +1,9 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Core.Interfaces;
 using ParekGIT.Core.Models;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -25,22 +25,19 @@ namespace ParekGIT.Bridge.Handlers
 
 		public async Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-				?? throw new IpcPayloadException("repoPath");
+			string repoPath = payload.GetRequiredString("repoPath");
 
 			// Invalid repoPath -> empty response
 			if (string.IsNullOrEmpty(repoPath) || !_fileSystem.DirectoryExists(repoPath))
 			{
-				var emptyResponse = IpcMessage.Create("REPO_STATUS_LOADED", new { files = Array.Empty<GitFileStatus>() });
-				_window.SendWebMessage(JsonSerializer.Serialize(emptyResponse));
+				_window.SendIpc("REPO_STATUS_LOADED", new { files = Array.Empty<GitFileStatus>() });
 				return;
 			}
 
 			IEnumerable<GitFileStatus> files = await _statusService.GetStatusAsync(repoPath);
 
 			// Response
-			var response = IpcMessage.Create("REPO_STATUS_LOADED", new { files });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("REPO_STATUS_LOADED", new { files });
 		}
 	}
 }

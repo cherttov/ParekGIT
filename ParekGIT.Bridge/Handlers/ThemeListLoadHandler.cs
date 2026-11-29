@@ -1,8 +1,8 @@
-﻿using ParekGIT.Bridge.Models;
-using ParekGIT.Bridge.Interfaces;
+﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Data.Interfaces;
 using Photino.NET;
 using System.Text.Json;
+using ParekGIT.Bridge.Ipc;
 
 namespace ParekGIT.Bridge.Handlers
 {
@@ -25,8 +25,7 @@ namespace ParekGIT.Bridge.Handlers
 			var themes = await _themeStore.LoadThemesAsync();
 
 			// Response
-			var response = IpcMessage.Create("THEME_LIST_LOADED", new { themes });
-			_window.SendWebMessage(JsonSerializer.Serialize(response));
+			_window.SendIpc("THEME_LIST_LOADED", new { themes });
 		}
 	}
 }

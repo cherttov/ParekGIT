@@ -1,5 +1,5 @@
 ﻿using ParekGIT.Bridge.Interfaces;
-using ParekGIT.Bridge.Models;
+using ParekGIT.Bridge.Ipc;
 using ParekGIT.Core.Interfaces;
 using System.Diagnostics;
 using System.Text.Json;
@@ -20,8 +20,7 @@ namespace ParekGIT.Bridge.Handlers
 
 		public Task ExecuteAsync(JsonElement payload)
 		{
-			string repoPath = payload.GetProperty("repoPath").GetString()
-				?? throw new IpcPayloadException("repoPath");
+			string repoPath = payload.GetRequiredString("repoPath");
 
 			if (!string.IsNullOrEmpty(repoPath) && _fileSystem.DirectoryExists(repoPath))
 			{
@@ -38,7 +37,9 @@ namespace ParekGIT.Bridge.Handlers
 				else if (OperatingSystem.IsMacOS())
 				{
 					processInfo.FileName = "open";
-					processInfo.Arguments = $"-a Terminal \"{repoPath}\"";
+					processInfo.ArgumentList.Add("-a");
+					processInfo.ArgumentList.Add("Terminal");
+					processInfo.ArgumentList.Add(repoPath);
 				}
 				else if (OperatingSystem.IsLinux())
 				{
