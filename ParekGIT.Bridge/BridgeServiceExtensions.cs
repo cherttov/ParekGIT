@@ -11,6 +11,7 @@ namespace ParekGIT.Bridge
 		public static IServiceCollection AddBridgeServices(this IServiceCollection services)
 		{
 			services.AddSingleton<IRemoteSyncNotifier, RemoteSyncNotifier>();
+			services.AddSingleton<IRepoWatcherNotifier, RepoWatcherNotifier>();
 			services.AddSingleton<IIpcRouter, IpcRouter>();
 
 			services.AddIpcHandlers();
@@ -34,7 +35,6 @@ namespace ParekGIT.Bridge
 			services.AddSingleton<IMessageHandler, RepoAddHandler>();
 			services.AddSingleton<IMessageHandler, RepoRemoveHandler>();
 			services.AddSingleton<IMessageHandler, RepoTerminalHandler>();
-			services.AddSingleton<IMessageHandler, RepoWatcherHandler>();
 
 			// Branch
 			services.AddSingleton<IMessageHandler, BranchCheckoutHandler>();

@@ -31,6 +31,7 @@ namespace ParekGIT.App
 				var window = serviceProvider.GetRequiredService<PhotinoWindow>();
 				var router = serviceProvider.GetRequiredService<IIpcRouter>();
 				_ = serviceProvider.GetRequiredService<IRemoteSyncNotifier>();
+				_ = serviceProvider.GetRequiredService<IRepoWatcherNotifier>();
 
 				foreach (var handler in serviceProvider.GetServices<IMessageHandler>())
 					router.RegisterHandler(handler);
