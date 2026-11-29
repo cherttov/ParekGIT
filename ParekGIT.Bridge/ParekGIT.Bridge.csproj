@@ -7,7 +7,6 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="CliWrap" Version="3.10.5" />
 		<PackageReference Include="PhotinoX" Version="5.5.0" />
 	</ItemGroup>
 
