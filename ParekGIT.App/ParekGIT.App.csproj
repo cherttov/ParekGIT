@@ -41,7 +41,7 @@
 	</ItemGroup>
 
 	<Target Name="BuildFrontend" BeforeTargets="Build">
-		<Exec Command="npm install" WorkingDirectory="frontend" />
+		<Exec Command="npm install" WorkingDirectory="frontend" Condition="!Exists('frontend/node_modules')" />
 		<Exec Command="npm run build" WorkingDirectory="frontend" />
 	</Target>
   
