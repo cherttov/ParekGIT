@@ -1,6 +1,6 @@
 ﻿using System.Text.Json;
 
-namespace ParekGIT.Bridge.Models
+namespace ParekGIT.Bridge.Ipc.Models
 {
 	internal sealed class IpcMessage
 	{
