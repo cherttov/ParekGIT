@@ -37,7 +37,7 @@ namespace ParekGIT.App
 					router.RegisterHandler(handler);
 
 				// Routing frontend messages to IpcRouter
-				window.RegisterWebMessageReceivedHandler(router.HandleMessage!);
+				window.RegisterWebMessageReceivedHandler(router.HandleMessage);
 
 				// Starting the app
 				var app = new PhotinoApplication();

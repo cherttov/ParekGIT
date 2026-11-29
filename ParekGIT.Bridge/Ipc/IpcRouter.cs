@@ -6,7 +6,7 @@ using System.Text.Json;
 
 namespace ParekGIT.Bridge.Ipc
 {
-	public class IpcRouter : IIpcRouter
+	internal sealed class IpcRouter : IIpcRouter
 	{
 		private readonly Dictionary<string, IMessageHandler> _handlers = new();
 		private readonly ILogger _logger;
@@ -23,10 +23,10 @@ namespace ParekGIT.Bridge.Ipc
 				throw new InvalidOperationException($"Duplicate IPC handler registered for action '{handler.Action}'.");
 		}
 
-		public async void HandleMessage(object sender, WebMessageReceivedEventArgs e)
+		public async void HandleMessage(object? sender, WebMessageReceivedEventArgs e)
 		{
+			if (sender is not PhotinoWindow window) return;
 			string message = e.Message;
-			var window = (PhotinoWindow)sender;
 
 			try
 			{
