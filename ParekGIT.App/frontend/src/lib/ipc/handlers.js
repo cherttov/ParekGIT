@@ -86,6 +86,7 @@ export function registerHandlers() {
 	});
 	onIpc(IpcActions.REPO_STATUS_LOADED, (p) => {
 		changes.setFiles(p.files);
+		if (!changes.selectedPath) diff.reset();
 	});
 	onIpc(IpcActions.REPO_FILES_CHANGED, (p) => {
 		if (p.repoPath === repo.path) loadRepoStatus();
@@ -174,6 +175,7 @@ export function registerHandlers() {
 
 	// Change
 	onIpc(IpcActions.CHANGE_DIFF_LOADED, (p) => {
+		if (!diff.filePath) return;
 		diff.diffText = p.diffText ?? "";
 		diff.loading = false;
 	});
