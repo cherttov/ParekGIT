@@ -25,6 +25,18 @@
 		<EnableDefaultContentItems>false</EnableDefaultContentItems>
 	</PropertyGroup>
 
+	<PropertyGroup Condition="'$(Configuration)' == 'Test'">
+		<AssemblyName>ParekGIT.Test</AssemblyName>
+		<AssemblyTitle>ParekGIT Test</AssemblyTitle>
+		<Product>ParekGIT Test</Product>
+
+		<Version>1.0.0-test</Version>
+		<FileVersion>1.0.0</FileVersion>
+		<AssemblyVersion>1.0.0</AssemblyVersion>
+
+		<DefineConstants>$(DefineConstants);TEST_BUILD</DefineConstants>
+	</PropertyGroup>
+
 	<ItemGroup>
 		<Content Include="wwwroot/**" CopyToOutputDirectory="PreserveNewest"/>
 	</ItemGroup>

@@ -4,7 +4,11 @@ namespace ParekGIT.Core.Services
 {
 	internal sealed class AppDataPaths : IAppDataPaths
 	{
+#if TEST_BUILD
+		private const string AppName = "ParekGIT.Test";
+#else
 		private const string AppName = "ParekGIT";
+#endif
 
 		private readonly string _configDir; // themes/, settings.json
 		private readonly string _dataDir; // data.db
