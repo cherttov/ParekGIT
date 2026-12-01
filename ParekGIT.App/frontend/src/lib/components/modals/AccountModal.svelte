@@ -42,19 +42,19 @@
 	confirmDisabled={!config.globalLoaded}
 	{onclose}
 >
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<label for="account-modal-name">Name</label>
-		<input id="account-modal-name" type="text" class="modal-input input-name" placeholder="Not set" bind:value={name} />
+		<input id="account-modal-name" type="text" class="ui-input" placeholder="Not set" bind:value={name} />
 	</div>
 
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<label for="account-modal-email">Email</label>
-		<input id="account-modal-email" type="text" class="modal-input input-email" placeholder="Not set" bind:value={email} />
+		<input id="account-modal-email" type="text" class="ui-input" placeholder="Not set" bind:value={email} />
 	</div>
 
-	<div class="modal-body-divider"></div>
+	<div class="modal-divider"></div>
 
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<p class="modal-text">Linked accounts</p>
 
 		{#each providers as p (p.id)}
@@ -65,3 +65,31 @@
 		{/each}
 	</div>
 </Modal>
+
+<style>
+	.linked-account-row {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 8px;
+		background-color: var(--bg-deep);
+		border: 1px solid var(--border-color);
+		border-radius: 4px;
+	}
+
+	.linked-account-name {
+		font-size: 13px;
+	}
+
+	.link-account-btn {
+		padding: 4px 12px;
+		background-color: transparent;
+		color: var(--text-muted);
+		border: 1px solid var(--border-color);
+		border-radius: 4px;
+		font-family: inherit;
+		font-size: 12px;
+		font-weight: 500;
+		cursor: not-allowed;
+	}
+</style>

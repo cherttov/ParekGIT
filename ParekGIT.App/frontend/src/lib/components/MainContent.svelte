@@ -13,3 +13,11 @@
 		<DetailsViewer />
 	{/if}
 </div>
+
+<style>
+	.main-content {
+		min-width: 360px;
+		flex: 1;
+		overflow: hidden;
+	}
+</style>

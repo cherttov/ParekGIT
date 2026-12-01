@@ -42,23 +42,23 @@
 	onconfirm={confirm}
 	{onclose}
 >
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<label for="repo-clone-modal-url">Repository URL</label>
-		<input id="repo-clone-modal-url" type="text" class="modal-input input-url" placeholder="repository url"
+		<input id="repo-clone-modal-url" type="text" class="ui-input" placeholder="repository url"
 				bind:value={url} bind:this={urlInput} onkeydown={handleKeydown} />
 	</div>
 
-	<div class="modal-body-row checkbox-row">
+	<div class="modal-row checkbox">
 		<input id="clone-modal-clone-local" type="checkbox" class="ui-checkbox" bind:checked={asLocal} />
 		<label for="clone-modal-clone-local">Clone as local</label>
 	</div>
 
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<label for="repo-clone-modal-path">Local path</label>
-		<div class="input-button-container">
-			<input id="repo-clone-modal-path" type="text" class="modal-input input-path" placeholder="local path"
+		<div class="modal-field-row">
+			<input id="repo-clone-modal-path" type="text" class="ui-input" placeholder="local path"
 					bind:value={path} bind:this={pathInput} onkeydown={handleKeydown} />
-			<button class="browse-btn" onclick={browse}>Browse</button>
+			<button class="ui-btn ui-btn-ghost" onclick={browse}>Browse</button>
 		</div>
 	</div>
 </Modal>

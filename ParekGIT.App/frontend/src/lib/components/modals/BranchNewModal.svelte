@@ -34,9 +34,9 @@
 	onconfirm={confirm}
 	{onclose}
 >
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<label for="branch-new-name">Name</label>
-		<input id="branch-new-name" type="text" class="modal-input" placeholder="new branch name"
+		<input id="branch-new-name" type="text" class="ui-input" placeholder="new branch name"
 			bind:value={branchName}  bind:this={inputEl} onkeydown={handleKeydown} />
 	</div>
 </Modal>

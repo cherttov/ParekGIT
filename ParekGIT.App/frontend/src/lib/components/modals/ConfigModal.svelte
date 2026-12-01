@@ -43,15 +43,15 @@
 	onconfirm={confirm}
 	{onclose}
 >
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<label for="config-modal-name">Name</label>
-		<input id="config-modal-name" type="text" class="modal-input input-name" 
+		<input id="config-modal-name" type="text" class="ui-input" 
 			placeholder={config.globalName || "Not set"} bind:value={name} onkeydown={handleKeydown} />
 	</div>
 
-	<div class="modal-body-row"> 
+	<div class="modal-row"> 
 		<label for="config-modal-email">Email</label>
-		<input id="config-modal-email" type="text" class="modal-input input-email" 
+		<input id="config-modal-email" type="text" class="ui-input" 
 			placeholder={config.globalEmail || "Not set"} bind:value={email} onkeydown={handleKeydown} />
 	</div>
 </Modal>

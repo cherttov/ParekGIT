@@ -23,7 +23,7 @@
     oncancel={remove}
 	{onclose}
 >
-	<div class="modal-body-row">
+	<div class="modal-row">
         <p class="modal-text">Repository not found at path: </p>
         <span class="highlight-name">{data.repoPath}</span>
     </div>

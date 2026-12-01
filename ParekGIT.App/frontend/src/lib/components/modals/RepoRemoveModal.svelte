@@ -20,13 +20,13 @@
 	onconfirm={confirm}
 	{onclose}
 >
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<p class="modal-text">Are you sure you want to remove this repository from ParekGIT?</p>
 		<span class="highlight-name">{data.repoName}</span>
 	</div>
 
 	{#if !data.isInvalid}
-		<div class="modal-body-row checkbox-row">
+		<div class="modal-row checkbox">
 			<input id="repo-remove-modal-recycle-checkbox" type="checkbox" class="ui-checkbox" bind:checked={deleteLocal}/>
 			<label for="repo-remove-modal-recycle-checkbox">Also move this repository to recycle bin</label>
 		</div>

@@ -55,58 +55,56 @@
 
 <svelte:window onclick={() => panelOpen = false} />
 
-<div class="details-viewer">
-	<div class="details-header">
-		<div class="details-header-left">
-			<span id="details-commit-message">{headerMessage}</span>
+<div class="viewer">
+	<div class="viewer-header">
+		<div class="header-left">
+			<span class="commit-message">{headerMessage}</span>
 		</div>
 
-		<div class="details-header-right">
-			<span id="details-commit-stats">{headerStats}</span>
+		<div>
+			<span class="commit-stats">{headerStats}</span>
 		</div>
 	</div>
 
-	<div class="details-body-wrapper" bind:this={wrapperEl}>
-		<pre class="diff-content">{#if message
+	<div class="scroll-wrapper">
+		<div class="scroll-container viewer-scroll" bind:this={wrapperEl}>
+			<pre class="diff-content">{#if message
 			}<span class="diff-chunk">{message}</span>{:else if Array.isArray(lines) && commitDetails.selectedFile && !commitDetails.loading
 			}{#each lines as line}<span class="diff-{line.type}">{line.text}</span>{/each}{/if}</pre>
+		</div>
 		<CustomScrollbar container={wrapperEl} />
 	</div>
 
 	<div class="details-footer">
-		<div class="details-footer-container">
-			<button class="topbar-btn details-footer-btn" disabled={commitDetails.loading || fileCount === 0}
-				onclick={(e) => { e.stopPropagation(); panelOpen = !panelOpen; }}>
-				<div class="btn-text-group">
-					<span class="topbar-dropdown btn-value">
-						{#if footerText}
-							{footerText}
-						{:else if selectedFile}
-							<StatusBadge code={selectedFile.statusCode} />
-							<span class="change-path">{selectedFile.path}</span>
-						{:else}
-							No files available
-						{/if}
-					</span>
-				</div>
-				<div class="btn-arrow"></div>
-			</button>
+		<button class="footer-btn" disabled={commitDetails.loading || fileCount === 0}
+			onclick={(e) => { e.stopPropagation(); panelOpen = !panelOpen; }}>
+			 <span class="footer-value">
+				{#if footerText}
+					<span class="footer-text">{footerText}</span>
+				{:else if selectedFile}
+					<StatusBadge code={selectedFile.statusCode} />
+					<span class="footer-path">{selectedFile.path}</span>
+				{:else}
+					<span class="footer-text">No files available</span>
+				{/if}
+			</span>
+			<div class="ui-icon footer-arrow"></div>
+		</button>
 
-			<!-- svelte-ignore a11y_no_static_element_interactions -->
-			<!-- svelte-ignore a11y_click_events_have_key_events -->
-			<div class="dropdown-panel" class:show={panelOpen} id="details-footer-panel" onclick={(e) => e.stopPropagation()}>
-				<div class="dropdown-list-wrapper">
-					<div class="dropdown-list-container" bind:this={fileListEl}>
-						{#each commitDetails.files as file (file.path)}
-							<!-- svelte-ignore a11y_click_events_have_key_events -->
-							<div class="dropdown-item" class:active={commitDetails.selectedFile === file.path} onclick={() => selectFile(file)}>
-								<StatusBadge code={file.statusCode} />
-								<span>{file.path}</span>
-							</div>
-						{/each}
-					</div>
-					<CustomScrollbar container={fileListEl} />
+		<!-- svelte-ignore a11y_no_static_element_interactions -->
+		<!-- svelte-ignore a11y_click_events_have_key_events -->
+		<div class="dropdown-panel footer-panel" class:show={panelOpen} id="details-footer-panel" onclick={(e) => e.stopPropagation()}>
+			<div class="scroll-wrapper">
+				<div class="scroll-container" bind:this={fileListEl}>
+					{#each commitDetails.files as file (file.path)}
+						<!-- svelte-ignore a11y_click_events_have_key_events -->
+						<div class="dropdown-item" class:active={commitDetails.selectedFile === file.path} onclick={() => selectFile(file)}>
+							<StatusBadge code={file.statusCode} />
+							<span>{file.path}</span>
+						</div>
+					{/each}
 				</div>
+				<CustomScrollbar container={fileListEl} />
 			</div>
 		</div>
 	</div>
@@ -114,3 +112,141 @@
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="dropdown-backdrop" class:show={panelOpen} onclick={() => panelOpen = false}></div>
+
+<style>
+	.viewer {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		background-color: var(--bg-main);
+	}
+
+	.viewer-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 8px 16px;
+		background-color: var(--bg-panel);
+		font-size: 13px;
+		font-weight: 500;
+		flex-shrink: 0;
+		overflow: hidden;
+	}
+
+	.header-left {
+		display: flex;
+		align-items: center;
+		overflow: hidden;
+		flex: 1;
+		min-width: 0;
+	}
+
+	.commit-message {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.commit-stats {
+		color: var(--text-muted);
+		font-size: 12px;
+		white-space: nowrap;
+		flex-shrink: 0;
+	}
+
+	.viewer-scroll {
+		overflow: auto;
+	}
+
+	.details-footer {
+		position: relative;
+		height: 32px;
+		flex-shrink: 0;
+		background-color: var(--bg-panel);
+		z-index: 100;
+	}
+
+	.details-footer:has(.footer-panel.show) {
+		z-index: 1000;
+	}
+
+	.footer-btn {
+		width: 100%;
+		height: 100%;
+		padding: 0 6px 0 8px;
+		background: transparent;
+		border: none;
+		color: var(--text-primary);
+		font-family: inherit;
+		font-weight: 500;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		transition: background-color 0.1s ease;
+	}
+
+	.footer-btn:hover {
+		background-color: var(--bg-hover);
+	}
+
+	.footer-btn:disabled {
+		opacity: 0.4;
+		pointer-events: none;
+	}
+
+	.footer-value {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+	}
+
+	.footer-path {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		direction: rtl;
+		text-align: left;
+		font-size: 13px;
+	}
+
+	.footer-text {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.footer-arrow {
+		width: 20px;
+		height: 20px;
+		color: var(--text-primary);
+		mask-image: url("assets/icons/materials_arrow_drop_down.svg");
+		transform: rotate(-180deg);
+		transition: transform 0.2s ease;
+	}
+
+	.details-footer:has(.footer-panel.show) .footer-arrow {
+		transform: rotate(0deg);
+	}
+
+	.footer-panel {
+		display: flex;
+		visibility: hidden;
+		top: auto;
+		bottom: 100%;
+		max-height: 240px;
+		opacity: 0;
+		border-bottom: 1px solid transparent;
+		transition: opacity 0.2s ease, visibility 0.2s;
+	}
+
+	.footer-panel.show {
+		visibility: visible;
+		opacity: 1;
+		border-bottom-color: var(--border-color);
+	}
+</style>

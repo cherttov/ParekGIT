@@ -62,3 +62,19 @@
 	<div class="resizer" bind:this={resizerEl} onmousedown={onResizerMouseDown}></div>
 	<RightSidebar bind:el={rightSidebarEl}/>
 </div>
+
+<style>
+	.split-container {
+		display: flex;
+		flex: 1;
+		min-height: 0;
+		min-width: 0;
+	}
+
+	.resizer {
+		width: 6px;
+		cursor: ew-resize;
+		margin: 0 -3px;
+		z-index: 100;
+	}
+</style>

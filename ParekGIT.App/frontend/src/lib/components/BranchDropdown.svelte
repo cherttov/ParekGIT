@@ -30,14 +30,14 @@
 </script>
 
 <div class="dropdown-panel" class:show>
-	<div class="filter-container">
-		<div class="icon-filter"></div>
-		<input type="text" bind:value={searchTerm} class="filter-input" placeholder="Search" />
-		<button class="topbar-filter-btn btn-new" onclick={newBranch}>New</button>
+	<div class="dropdown-filter">
+		<div class="ui-icon dropdown-filter-icon"></div>
+		<input type="text" bind:value={searchTerm} class="ui-input" placeholder="Search" />
+		<button class="ui-btn ui-btn-primary" onclick={newBranch}>New</button>
 	</div>
 
-	<div class="dropdown-list-wrapper">
-		<div class="dropdown-list-container" bind:this={listEl}>
+	<div class="scroll-wrapper">
+		<div class="scroll-container" bind:this={listEl}>
 			{#each filtered as b (b.name)}
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -48,7 +48,7 @@
 				>
 					<span class="dropdown-item-text">{b.name}</span>
 					{#if repo.hasRemote && !b.isRemote && !b.isDetached && !b.remoteBranch}
-						<span class="dropdown-item-unpublished-icon"></span>
+						<span class="ui-icon unpublished-icon"></span>
 					{/if}
 				</div>
 			{/each}
@@ -56,3 +56,12 @@
 		<CustomScrollbar container={listEl} />
 	</div>
 </div>
+
+<style>
+	.unpublished-icon {
+		width: 14px;
+		height: 14px;
+		color: var(--text-muted);
+		mask-image: url("assets/icons/materials_publish.svg");
+	}
+</style>

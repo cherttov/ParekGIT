@@ -10,4 +10,20 @@
 	);
 </script>
 
-<span class="change-status status-{status.name}" title={status.title}>{status.letter}</span>
+<span class="status-badge {status.name}" title={status.title}>{status.letter}</span>
+
+<style>
+	.status-badge {
+		font-size: 15px;
+		font-weight: 500;
+		width: 16px;
+		text-align: center;
+		flex-shrink: 0;
+	}
+
+	.untracked { color: var(--status-untracked); }
+	.added     { color: var(--status-added); }
+	.modified  { color: var(--status-modified); }
+	.deleted   { color: var(--status-deleted); }
+	.renamed   { color: var(--status-renamed); }
+</style>

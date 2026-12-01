@@ -39,12 +39,12 @@
 	onconfirm={confirm}
 	{onclose}
 >
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<label for="repo-missing-add-modal-path">Local path</label>
-		<div class="input-button-container">
-			<input id="repo-missing-add-modal-path" type="text" class="modal-input" placeholder="repository path"
+		<div class="modal-field-row">
+			<input id="repo-missing-add-modal-path" type="text" class="ui-input" placeholder="repository path"
 				bind:value={path} bind:this={inputEl} onkeydown={handleKeydown} />
-			<button class="browse-btn" onclick={browse}>Browse</button>
+			<button class="ui-btn ui-btn-ghost" onclick={browse}>Browse</button>
 		</div>
 	</div>
 </Modal>

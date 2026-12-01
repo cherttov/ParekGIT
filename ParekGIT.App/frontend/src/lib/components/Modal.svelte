@@ -61,12 +61,107 @@
 				{@render footer()}
 			{:else}
 				{#if confirmText}
-					<button class="confirm-modal-btn" disabled={confirmDisabled} onclick={onconfirm}>{confirmText}</button>
+					<button class="ui-btn ui-btn-primary" disabled={confirmDisabled} onclick={onconfirm}>{confirmText}</button>
 				{/if}
 				{#if cancelText}
-					<button class="cancel-modal-btn" onclick={cancel}>{cancelText}</button>
+					<button class="ui-btn ui-btn-ghost" onclick={cancel}>{cancelText}</button>
 				{/if}
 			{/if}
 		</div>
 	</div>
 </div>
+
+<style>
+	.modal-backdrop {
+		visibility: hidden;
+		opacity: 0;
+		position: fixed;
+		inset: 0;
+		background-color: var(--backdrop-modal);
+		z-index: 1500;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: visibility 0.2s, opacity 0.2s ease-in;
+	}
+
+	.modal-backdrop.show {
+		visibility: visible;
+		opacity: 1;
+	}
+
+	.modal-backdrop.instant,
+	.modal-backdrop.instant .modal-content {
+		transition: none;
+	}
+
+	.modal-content {
+		background-color: var(--bg-panel);
+		border-radius: 4px;
+		width: 400px;
+		display: flex;
+		flex-direction: column;
+		transform: scale(0.95);
+		transition: transform 0.1s ease-in;
+	}
+
+	.modal-backdrop.show .modal-content {
+		transform: scale(1);
+	}
+
+	.modal-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		border-bottom: 1px solid var(--border-color);
+		padding: 16px;
+	}
+
+	.modal-header h3 {
+		margin: 0;
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	.close-modal-icon {
+		background: transparent;
+		border: none;
+		color: var(--text-muted);
+		font-size: 20px;
+		cursor: pointer;
+		line-height: 1;
+		padding: 0;
+		transition: color 0.1s ease;
+	}
+
+	.close-modal-icon:hover {
+		color: var(--accent);
+	}
+
+	.modal-body {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		padding: 16px;
+	}
+
+	.modal-footer {
+		display: flex;
+		justify-content: flex-end;
+		gap: 8px;
+		border-top: 1px solid var(--border-color);
+		padding: 16px;
+	}
+
+	.modal-footer :global(.ui-btn) {
+		padding: 6px 8px;
+	}
+
+	.modal-footer :global(.ui-btn-primary) {
+		font-weight: 500;
+	}
+
+	.modal-footer :global(.ui-btn-primary:disabled) {
+		opacity: 0.6;
+	}
+</style>

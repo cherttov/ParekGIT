@@ -26,8 +26,8 @@
 </script>
 
 <div class="history-tab" class:active>
-	<div class="history-list-wrapper">
-		<div class="history-list-container" bind:this={listEl} onscroll={onScroll}>
+	<div class="scroll-wrapper">
+		<div class="scroll-container" bind:this={listEl} onscroll={onScroll}>
 			{#each history.commits as c, i (c.hash)}
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -36,7 +36,7 @@
 						<div class="history-message">{c.message}</div>
 						<div class="history-meta">
 							<div class="history-author">{c.author}</div>
-							<div class="history-time">{c.timeAgo}</div>
+							<div>{c.timeAgo}</div>
 						</div>
 				</div>
 			{/each}
@@ -44,3 +44,56 @@
 		<CustomScrollbar container={listEl} />
 	</div>
 </div>
+
+<style>
+	.history-tab {
+		display: none;
+		flex-direction: column;
+		flex: 1;
+		overflow: hidden;
+		min-height: 0;
+	}
+
+	.history-tab.active {
+		display: flex;
+	}
+
+	.history-item {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 4px 8px;
+		border-left: 2px solid transparent;
+		transition: background-color 0.1s ease, border-color 0.1s ease;
+	}
+
+	.history-item:hover,
+	.history-item.selected {
+		background-color: var(--bg-hover);
+	}
+
+	.history-item.selected {
+		border-left-color: var(--accent);
+	}
+
+	.history-message {
+		font-size: 13px;
+		font-weight: 500;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.history-meta {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		color: var(--text-muted);
+		font-size: 12px;
+	}
+
+	.history-author::after {
+		content: "•";
+		margin-left: 6px;
+	}
+</style>

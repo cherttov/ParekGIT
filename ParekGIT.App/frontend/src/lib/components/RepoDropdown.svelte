@@ -31,18 +31,18 @@
 </script>
 
 <div class="dropdown-panel" class:show>
-	<div class="filter-container">
-		<div class="icon-filter"></div>
-		<input class="filter-input" type="text" bind:value={searchTerm} placeholder="Search" />
+	<div class="dropdown-filter">
+		<div class="ui-icon dropdown-filter-icon"></div>
+		<input class="ui-input" type="text" bind:value={searchTerm} placeholder="Search" />
 
-		<button class="topbar-filter-btn btn-add" onclick={(e) => contextMenu.open(e, addRepoItems)}>
+		<button class="ui-btn ui-btn-primary" onclick={(e) => contextMenu.open(e, addRepoItems)}>
 			Add
-			<div class="btn-arrow"></div>
+			<div class="ui-icon filter-arrow"></div>
 		</button>
 	</div>
 
-	<div class="dropdown-list-wrapper">
-		<div class="dropdown-list-container" bind:this={listEl}>
+	<div class="scroll-wrapper">
+		<div class="scroll-container" bind:this={listEl}>
 			{#each filtered as r}
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -62,3 +62,34 @@
 		<CustomScrollbar container={listEl} />
 	</div>
 </div>
+
+<style>
+	.filter-arrow {
+		width: 18px;
+		height: 18px;
+		margin-right: -4px;
+		mask-image: url("assets/icons/materials_arrow_drop_down.svg");
+	}
+
+	.dropdown-item.invalid {
+		opacity: 0.5;
+		font-style: italic;
+	}
+
+	.dropdown-item.invalid::after {
+		content: "invalid";
+		margin-left: 6px;
+	}
+
+	.dropdown-item.remote::after {
+		content: "(remote)";
+		font-style: italic;
+		opacity: 0.5;
+		margin-left: 6px;
+	}
+
+	.dropdown-item.invalid.remote::after {
+		content: "invalid, remote";
+		margin-left: 6px;
+	}
+</style>

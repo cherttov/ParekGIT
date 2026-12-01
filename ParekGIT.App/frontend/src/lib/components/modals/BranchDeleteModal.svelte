@@ -20,13 +20,13 @@
 	onconfirm={confirm}
 	{onclose}
 >
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<p class="modal-text">Are you sure you want to delete this branch?</p>
 		<span class="highlight-name">{data.branchName}</span>
 	</div>
 
 	{#if data.remoteBranch}
-		<div class="modal-body-row checkbox-row">
+		<div class="modal-row checkbox">
 			<input id="branch-delete-remote" class="ui-checkbox" type="checkbox" bind:checked={deleteRemote} />
 			<label for="branch-delete-remote">Also delete on remote</label>
 		</div>

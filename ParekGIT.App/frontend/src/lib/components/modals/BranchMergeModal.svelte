@@ -32,25 +32,25 @@
 	onconfirm={confirm}
 	{onclose}
 >
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<p class="modal-text">
 			Are you sure you want to merge
-			<span class="highlight-name merge-branch-inline">{source || "{ none }"}</span>
+			<span class="highlight-name inline">{source || "{ none }"}</span>
 			into 
-			<span class="highlight-name merge-branch-inline">{target}</span>
+			<span class="highlight-name inline">{target}</span>
 		</p>
 	</div>
 
-	<div class="modal-body-row">
-		<div class="merge-branch-selector">
-			<select class="modal-input modal-select" bind:value={source}>
+	<div class="modal-row">
+		<div class="merge-selector">
+			<select class="ui-input" bind:value={source}>
 				<option value="" disabled selected>Select source...</option>
 				{#each validBranches as b (b.name)}
 					<option value={b.name}>{b.name}</option>
 				{/each}
 			</select>
-			<div class="merge-arrow-icon"></div>
-			<select class="modal-input modal-select" bind:value={target}>
+			<div class="ui-icon merge-arrow"></div>
+			<select class="ui-input" bind:value={target}>
 				{#each validBranches as b (b.name)}
 					<option value={b.name}>{b.name}</option>
 				{/each}
@@ -58,3 +58,26 @@
 		</div>
 	</div>
 </Modal>
+
+<style>
+	.merge-selector {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-top: 8px;
+		width: 100%;
+	}
+
+	.merge-selector :global(.ui-input) {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.merge-arrow {
+		width: 24px;
+		height: 24px;
+		color: var(--text-muted);
+		mask-image: url("assets/icons/materials_arrow_drop_down.svg");
+		transform: rotate(-90deg);
+	}
+</style>

@@ -35,14 +35,14 @@
 	onconfirm={confirm}
 	{onclose}
 >
-	<div class="modal-body-row">
+	<div class="modal-row">
 			<p class="modal-text">Create a branch from commit:</p>
 			<span class="highlight-name">{hash.substring(0, 7)}</span>
 	</div>
 
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<label for="branch-history-new-modal-name">Name</label>
-		<input id="branch-history-new-modal-name" type="text" class="modal-input" placeholder="new branch name"
+		<input id="branch-history-new-modal-name" type="text" class="ui-input" placeholder="new branch name"
 			bind:value={branchName} bind:this={inputEl} onkeydown={handleKeydown} />
 	</div>
 </Modal>

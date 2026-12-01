@@ -11,7 +11,20 @@
 	cancelText="Close"
 	{onclose}
 >
-	<div class="modal-body-row">
-		<pre id="error-modal-message">{data.message}</pre>
+	<div class="modal-row">
+		<pre class="error-message">{data.message}</pre>
 	</div>
 </Modal>
+
+<style>
+	.error-message {
+		white-space: pre-wrap;
+		word-break: break-word;
+		margin: 0;
+		max-height: 256px;
+		overflow-y: auto;
+		font-family: inherit;
+		font-size: 13px;
+		user-select: text;
+	}
+</style>

@@ -33,8 +33,8 @@
 			onchange={(e) => changes.setAllChecked(e.currentTarget.checked)} />
 	</div>
 
-	<div class="changes-list-wrapper">
-		<div class="changes-list-container" bind:this={listEl}>
+	<div class="scroll-wrapper">
+		<div class="scroll-container" bind:this={listEl}>
 			{#each changes.files as file (file.path)}
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -44,7 +44,7 @@
 						<StatusBadge code={file.statusCode} />
 						<div class="change-path">{file.path}</div>
 					</div>
-					<input type="checkbox" class="ui-checkbox changes-item-checkbox"
+					<input type="checkbox" class="ui-checkbox"
 						bind:checked={file.checked} onclick={(e) => e.stopPropagation()} />
 				</div>
 			{/each}
@@ -52,10 +52,10 @@
 		<CustomScrollbar container={listEl} />
 	</div>
 
-	<div class="right-sidebar-bottom">
-		<input type="text" class="commit-input message-input" placeholder="Message (required)" bind:value={commit.message} />
-		<textarea class="commit-input description-input" placeholder="Description" bind:value={commit.description}></textarea>
-		<button class="commit-btn" disabled={!canCommit} onclick={commitChanges}>
+	<div class="commit-form">
+		<input type="text" class="ui-input message-input" placeholder="Message (required)" bind:value={commit.message} />
+		<textarea class="ui-input description-input" placeholder="Description" bind:value={commit.description}></textarea>
+		<button class="ui-btn ui-btn-primary commit-btn" disabled={!canCommit} onclick={commitChanges}>
 			{#if !branch.name}
 				Loading...
 			{:else if checkedCount > 0}
@@ -66,3 +66,92 @@
 		</button>
 	</div>
 </div>
+
+<style>
+	.changes-tab {
+		display: none;
+		flex-direction: column;
+		flex: 1;
+		overflow: hidden;
+		min-height: 0;
+	}
+
+	.changes-tab.active {
+		display: flex;
+	}
+
+	.changes-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		font-size: 13px;
+		padding: 4px 8px;
+		background-color: var(--bg-hover);
+		flex-shrink: 0;
+	}
+
+	.change-item {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		padding: 4px 8px;
+		border-left: 2px solid transparent;
+		transition: background-color 0.1s ease, border-color 0.1s ease;
+	}
+
+	.change-item:hover,
+	.change-item.selected {
+		background-color: var(--bg-hover);
+	}
+
+	.change-item.selected {
+		border-left-color: var(--accent);
+	}
+
+	.change-item-left {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		overflow: hidden;
+		flex: 1;
+	}
+
+	.change-path {
+		font-size: 13px;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.commit-form {
+		padding: 8px;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		background-color: var(--bg-hover);
+	}
+
+	.commit-form .ui-input {
+		background-color: var(--bg-panel);
+	}
+
+	.commit-btn {
+		display: block;
+		width: 100%;
+		padding: 4px;
+		border: none;
+		white-space: normal;
+	}
+
+	.message-input {
+		height: 26px;
+	}
+
+	.description-input {
+		min-height: 58px;
+		height: 138px;
+		resize: vertical;
+		max-height: calc(40vh + 10px);
+	}
+</style>

@@ -8,7 +8,7 @@
 	let thumbHeight = $state(0);
 	let thumbTop = $state(scrollbarEdgePadding);
 	let visible = $state(false);
-	let isDragging = false;
+	let isDragging = $state(false);
 	let startY = 0;
 	let startScrollTop = 0;
 
@@ -38,7 +38,6 @@
 		isDragging = true;
 		startY = e.clientY;
 		startScrollTop = container.scrollTop;
-		thumbEl.classList.add("focused");
 		document.body.style.userSelect = "none";
 		document.addEventListener("mousemove", onMouseMove);
 		document.addEventListener("mouseup", onMouseUp);
@@ -54,7 +53,6 @@
 
 	function onMouseUp() {
 		isDragging = false;
-		thumbEl?.classList.remove("focused");
 		document.body.style.userSelect = "";
 		document.removeEventListener("mousemove", onMouseMove);
 		document.removeEventListener("mouseup", onMouseUp);
@@ -83,8 +81,33 @@
 <div
 	bind:this={thumbEl}
 	class="custom-scrollbar"
+	class:focused={isDragging}
 	style:display={visible ? "block" : "none"}
 	style:height="{thumbHeight}px"
 	style:transform="translateY({thumbTop}px)"
 	onmousedown={onMouseDown}
 ></div>
+
+<style>
+	.custom-scrollbar {
+		position: absolute;
+		top: 0;
+		right: 2px;
+		width: 4px;
+		background-color: var(--scrollbar-solid);
+		border-radius: 6px;
+		z-index: 100;
+		opacity: 0;
+		pointer-events: auto;
+		transition: opacity 0.1s ease;
+	}
+
+	:global(.scroll-wrapper:hover) > .custom-scrollbar {
+		opacity: 0.15;
+	}
+
+	:global(.scroll-wrapper:hover) > .custom-scrollbar:hover,
+	.custom-scrollbar.focused {
+		opacity: 0.3;
+	}
+</style>

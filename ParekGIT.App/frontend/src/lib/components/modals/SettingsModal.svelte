@@ -28,22 +28,22 @@
 	onconfirm={confirm}
 	{onclose}
 >
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<label for="settings-theme-select">Theme: </label>
-		<select class="modal-input" id="settings-theme-select" bind:value={theme}>
+		<select class="ui-input" id="settings-theme-select" bind:value={theme}>
 			{#each app.themes as t (t.id)}
 				<option value={t.id}>{t.name}</option>
 			{/each}
 		</select>
 	</div>
 
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<p class="modal-text">Logs</p>
-		<div class="button-button-container">
-			<button class="browse-btn view-logs" onclick={() => showInExplorer("%APP_DATA%")}>
+		<div class="modal-btn-row">
+			<button class="ui-btn ui-btn-ghost " onclick={() => showInExplorer("%APP_DATA%")}>
 				View logs
 			</button>
-			<button class="browse-btn clear-logs" onclick={clearLogs}>
+			<button class="ui-btn ui-btn-ghost " onclick={clearLogs}>
 				Clear logs
 			</button>
 		</div>

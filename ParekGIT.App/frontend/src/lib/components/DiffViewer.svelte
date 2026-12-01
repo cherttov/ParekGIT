@@ -17,16 +17,48 @@
 	});
 </script>
 
-<div class="diff-viewer">
-	<div class="diff-header">
-		<span id="diff-filename">{diff.filePath || "Select a file to view changes"}</span>
+<div class="viewer">
+	<div class="viewer-header">
+		<span class="filename">{diff.filePath || "Select a file to view changes"}</span>
 	</div>
 
-	<div class="diff-body-wrapper"bind:this={wrapperEl}>
-		<pre class="diff-content">{#if message
+	<div class="scroll-wrapper">
+		<div class="scroll-container viewer-scroll" bind:this={wrapperEl}>
+			<pre class="diff-content">{#if message
 			}<span class="diff-chunk">{message}</span>{:else if Array.isArray(lines)
 			}{#each lines as line}<span class="diff-{line.type}">{line.text}</span>{/each
 			}{/if}</pre>
+		</div>
 		<CustomScrollbar container={wrapperEl} />
 	</div>
 </div>
+
+<style>
+	.viewer {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		background-color: var(--bg-main);
+	}
+
+	.viewer-header {
+		display: flex;
+		align-items: center;
+		padding: 8px 16px;
+		background-color: var(--bg-panel);
+		font-size: 13px;
+		font-weight: 500;
+		flex-shrink: 0;
+		overflow: hidden;
+	}
+
+	.filename {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.viewer-scroll {
+		overflow: auto;
+	}
+</style>

@@ -34,3 +34,56 @@
 		{/if}
 	{/each}
 </div>
+
+<style>
+	.context-menu {
+		display: flex;
+		flex-direction: column;
+		position: fixed;
+		visibility: hidden;
+		opacity: 0;
+		pointer-events: none;
+		z-index: 3000;
+		background-color: var(--bg-deep);
+		border: 1px solid var(--border-color);
+		padding: 4px 0;
+		min-width: 164px;
+		border-radius: 6px;
+	}
+
+	.context-menu.show {
+		visibility: visible;
+		opacity: 1;
+		pointer-events: auto;
+		transition: opacity 0.1s ease, visibility 0.1s;
+	}
+
+	.context-menu-item {
+		background: transparent;
+		border: none;
+		width: 100%;
+		text-align: left;
+		font-family: inherit;
+		font-size: 13px;
+		color: var(--text-primary);
+		padding: 6px 16px;
+		transition: background-color 0.1s ease;
+	}
+
+	.context-menu-item:hover {
+		background-color: var(--bg-hover);
+	}
+
+	.context-menu-item:disabled {
+		opacity: 0.4;
+		pointer-events: none;
+	}
+
+	.context-menu-divider {
+		height: 1px;
+		background-color: var(--border-color);
+		margin: 4px 0;
+		flex-shrink: 0;
+		pointer-events: none;
+	}
+</style>

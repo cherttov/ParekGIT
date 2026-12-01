@@ -20,7 +20,7 @@
 	onconfirm={confirm}
 	{onclose}
 >
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<p class="modal-text">Are you sure you want to discard</p>
 		<span class="highlight-name">{path}</span>
 	</div>

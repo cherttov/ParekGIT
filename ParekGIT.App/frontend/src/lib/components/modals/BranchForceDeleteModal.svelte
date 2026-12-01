@@ -17,15 +17,15 @@
 	onconfirm={confirm}
 	{onclose}
 >
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<p class="modal-text">
 			This branch has
-			<span class="highlight-name merge-branch-inline">{data.unmergedCount}</span>
+			<span class="highlight-name inline">{data.unmergedCount}</span>
 			changes that have not been merged.
 		</p>
 	</div>
 
-	<div class="modal-body-row">
+	<div class="modal-row">
 		<p class="modal-text">Are you sure you want to permanently delete it?</p>
 		<span class="highlight-name">{data.branchName}</span>
 	</div>

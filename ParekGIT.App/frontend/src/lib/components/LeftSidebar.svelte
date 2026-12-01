@@ -34,57 +34,134 @@
 	}
 </script>
 
-<div class="left-sidebar">
+<div class="sidebar">
 	<!-- Merge Btn -->
-	<button class="left-sidebar-btn btn-merge" title="Merge branch"
+	<button class="sidebar-btn" title="Merge branch"
 			disabled={!hasRepo || !branch.name || branch.isDetached}
 			onclick={() => modal.open("branch-merge", { targetBranch: branch.name })}>
-		<div class="btn-icon icon-merge"></div>
+		<div class="ui-icon btn-icon icon-merge"></div>
 	</button>
 
 	<!-- Todo Btn -->
-	<button class="left-sidebar-btn btn-todo" title="Todo list"
+	<button class="sidebar-btn" title="Todo list"
 			disabled={!hasRepo} onclick={() => modal.open("todo")}>
-		<div class="btn-icon icon-todo"></div>
+		<div class="ui-icon btn-icon icon-todo"></div>
 	</button>
 
 	<!-- Config Btn -->
-	<button class="left-sidebar-btn btn-config" title="Repository config (name/email)"
+	<button class="sidebar-btn" title="Repository config (name/email)"
 			disabled={!hasRepo} onclick={() => modal.open("config")}>
-		<div class="btn-icon icon-config"></div>
+		<div class="ui-icon btn-icon icon-config"></div>
 	</button>
 
 	<!-- Push/Pull/Publish Btn -->
-	<button class="left-sidebar-btn btn-pushpullpublish" title={syncTitle}
+	<button class="sidebar-btn" title={syncTitle}
 			class:push={syncState === "push"}
 			class:pull={syncState === "pull"}
 			class:publish={syncState === "publish"}
 			disabled={syncState === "none" || syncState === "up-to-date"}
 			onclick={pushPullPublish}>
-		<div class="btn-icon icon-pushpullpublish"></div>
+		<div class="ui-icon btn-icon icon-pushpullpublish"></div>
 	</button>
 
 	<!-- Stash Btn -->
-	<button class="left-sidebar-btn btn-stash" title="Stash"
+	<button class="sidebar-btn" title="Stash"
 			disabled={!hasRepo} onclick={() => modal.open("stashes")}>
-		<div class="btn-icon icon-stash"></div>
+		<div class="ui-icon btn-icon icon-stash"></div>
 	</button>
 
 	<!-- Fetch Btn -->
-	<button class="left-sidebar-btn btn-fetch" title="Fetch from remote"
+	<button class="sidebar-btn" title="Fetch from remote"
 			class:fetching={repo.fetching} disabled={!hasRepo} onclick={fetchRepo}>
-		<div class="btn-icon icon-fetch"></div>
+		<div class="ui-icon btn-icon icon-fetch"></div>
 	</button>
 
 	<!-- Settings Btn -->
-	<button class="left-sidebar-btn btn-settings" title="Settings"
+	<button class="sidebar-btn btn-settings" title="Settings"
 			onclick={() => modal.open("settings")}>
-		<div class="btn-icon icon-settings"></div>
+		<div class="ui-icon btn-icon icon-settings"></div>
 	</button>
 
 	<!-- Account Btn -->
-	<button class="left-sidebar-btn btn-account" title="Account (global git config)"
+	<button class="sidebar-btn" title="Account (global git config)"
 			onclick={() => modal.open("account")}>
-		<div class="btn-icon icon-account"></div>
+		<div class="ui-icon btn-icon icon-account"></div>
 	</button>
 </div>
+
+<style>
+	.sidebar {
+		width: 48px;
+		background-color: var(--bg-deep);
+		display: flex;
+		flex-shrink: 0;
+		flex-direction: column;
+	}
+
+	.sidebar-btn {
+		width: 100%;
+		aspect-ratio: 1 / 1;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background-color: transparent;
+		border: none;
+		color: var(--text-muted);
+		transition: background-color 0.2s ease-in;
+	}
+
+	.sidebar-btn:hover {
+		color: var(--accent);
+	}
+
+	.sidebar-btn:disabled {
+		opacity: 0.4;
+		pointer-events: none;
+	}
+
+	.btn-settings {
+		margin-top: auto;
+	}
+
+	.btn-icon {
+		width: 24px;
+		height: 24px;
+		transition: color 0.1s ease, transform 0.5s ease-out;
+	}
+
+	.icon-merge           { mask-image: url("assets/icons/materials_merge_type.svg"); }
+	.icon-todo            { mask-image: url("assets/icons/materials_assignment.svg"); }
+	.icon-config          { mask-image: url("assets/icons/materials_user_attributes.svg"); }
+	.icon-pushpullpublish { mask-image: url("assets/icons/materials_arrow_upward.svg"); }
+	.icon-stash           { mask-image: url("assets/icons/materials_box.svg"); }
+	.icon-account         { mask-image: url("assets/icons/materials_person.svg"); }
+	.icon-settings        { mask-image: url("assets/icons/materials_settings.svg"); }
+
+	.icon-fetch {
+		transform: rotate(-45deg);
+		mask-image: url("assets/icons/materials_cached.svg");
+	}
+
+	.sidebar-btn.push .icon-pushpullpublish { transform: rotate(0deg); }
+	.sidebar-btn.pull .icon-pushpullpublish { transform: rotate(180deg); }
+	.sidebar-btn.publish .icon-pushpullpublish {
+		mask-image: url("assets/icons/materials_publish.svg");
+		transform: rotate(0deg);
+	}
+
+	@keyframes spin-fetch {
+		from { transform: rotate(-45deg); }
+		to   { transform: rotate(315deg); }
+	}
+
+	.sidebar-btn.fetching {
+		background-color: var(--bg-active);
+		color: var(--accent);
+		pointer-events: none;
+	}
+
+	.sidebar-btn.fetching .icon-fetch {
+		animation: spin-fetch 1s linear infinite;
+	}
+</style>
