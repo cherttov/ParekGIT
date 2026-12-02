@@ -35,6 +35,13 @@
 </script>
 
 <div class="sidebar">
+	<!-- Add Btn -->
+	<button class="sidebar-btn" title="Add file"
+			disabled={true}
+			onclick={() => { }}>
+		<div class="ui-icon btn-icon icon-add"></div>
+	</button>
+
 	<!-- Merge Btn -->
 	<button class="sidebar-btn" title="Merge branch"
 			disabled={!hasRepo || !branch.name || branch.isDetached}
@@ -130,13 +137,14 @@
 		transition: color 0.1s ease, transform 0.5s ease-out;
 	}
 
-	.icon-merge           { mask-image: url("assets/icons/materials_merge_type.svg"); }
-	.icon-todo            { mask-image: url("assets/icons/materials_assignment.svg"); }
-	.icon-config          { mask-image: url("assets/icons/materials_user_attributes.svg"); }
-	.icon-pushpullpublish { mask-image: url("assets/icons/materials_arrow_upward.svg"); }
-	.icon-stash           { mask-image: url("assets/icons/materials_box.svg"); }
-	.icon-account         { mask-image: url("assets/icons/materials_person.svg"); }
-	.icon-settings        { mask-image: url("assets/icons/materials_settings.svg"); }
+	.icon-add					{ mask-image: url("assets/icons/materials_add.svg"); }
+	.icon-merge					{ mask-image: url("assets/icons/materials_merge_type.svg"); }
+	.icon-todo					{ mask-image: url("assets/icons/materials_assignment.svg"); }
+	.icon-config				{ mask-image: url("assets/icons/materials_user_attributes.svg"); }
+	.icon-pushpullpublish		{ mask-image: url("assets/icons/materials_arrow_upward.svg"); }
+	.icon-stash					{ mask-image: url("assets/icons/materials_box.svg"); }
+	.icon-account				{ mask-image: url("assets/icons/materials_person.svg"); }
+	.icon-settings				{ mask-image: url("assets/icons/materials_settings.svg"); }
 
 	.icon-fetch {
 		transform: rotate(-45deg);
