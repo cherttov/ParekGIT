@@ -51,13 +51,15 @@
 
 	<!-- Todo Btn -->
 	<button class="sidebar-btn" title="Todo list"
-			disabled={!hasRepo} onclick={() => modal.open("todo")}>
+			disabled={!hasRepo || !branch.name || branch.isDetached}
+			onclick={() => modal.open("todo")}>
 		<div class="ui-icon btn-icon icon-todo"></div>
 	</button>
 
 	<!-- Config Btn -->
 	<button class="sidebar-btn" title="Repository config (name/email)"
-			disabled={!hasRepo} onclick={() => modal.open("config")}>
+			disabled={!hasRepo}
+			onclick={() => modal.open("config")}>
 		<div class="ui-icon btn-icon icon-config"></div>
 	</button>
 
@@ -73,13 +75,16 @@
 
 	<!-- Stash Btn -->
 	<button class="sidebar-btn" title="Stash"
-			disabled={!hasRepo} onclick={() => modal.open("stashes")}>
+			disabled={!hasRepo || !branch.name}
+			onclick={() => modal.open("stashes")}>
 		<div class="ui-icon btn-icon icon-stash"></div>
 	</button>
 
 	<!-- Fetch Btn -->
 	<button class="sidebar-btn" title="Fetch from remote"
-			class:fetching={repo.fetching} disabled={!hasRepo} onclick={fetchRepo}>
+			class:fetching={repo.fetching}
+			disabled={!hasRepo || !repo.hasRemote}
+			onclick={fetchRepo}>
 		<div class="ui-icon btn-icon icon-fetch"></div>
 	</button>
 
