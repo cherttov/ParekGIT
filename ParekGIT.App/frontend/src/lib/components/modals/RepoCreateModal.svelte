@@ -1,22 +1,10 @@
 <script>
 	import Modal from "../Modal.svelte";
 	import { config } from "../../stores/config.svelte";
+	import { gitIgnores, licenses } from "../../utils/templates";
 	import { createRepo, pickFolder, loadGlobalConfig } from "../../ipc/commands";
 
 	let { open = false, onclose } = $props();
-
-	const gitIgnores = [
-		["angular", "Angular"], ["cpp", "C++"], ["c", "C"], ["cmake", "CMake"], ["dotnet", "Dotnet"],
-		["go", "Go"], ["godot", "Godot"], ["haskell", "Haskell"], ["java", "Java"], ["kotlin", "Kotlin"],
-		["lua", "Lua"], ["luau", "Luau"], ["nextjs", "Nextjs"], ["nim", "Nim"], ["node", "Node"],
-		["python", "Python"], ["rails", "Rails"], ["rust", "Rust"], ["sass", "Sass"], ["scala", "Scala"],
-		["swift", "Swift"], ["unity", "Unity"], ["unreal-engine", "Unreal Engine"],
-		["visual-basic", "Visual Basic"], ["visual-studio", "Visual Studio"], ["zig", "Zig"]
-	];
-
-	const licenses = [
-		["mit", "MIT License"], ["gpl3", "GNU GPLv3"], ["apache2", "Apache License 2.0"], ["gpl2", "GNU GPLv2"]
-	];
 
 	const blank = () => ({ name: "", path: "", gitIgnore: "None", license: "None", year: "", organization: "", project: "" });
 
