@@ -1,7 +1,5 @@
 <script>
 	import { repo } from "../stores/repo.svelte.js";
-	import { sendIpcMessage } from "../ipc/ipc.js";
-	import { IpcActions } from "../ipc/actions.js";
 	import { fetchRepo, publishBranch, pullRepo, pushRepo } from "../ipc/commands.js";
 	import { modal } from "../stores/modal.svelte.js";
 	import { branch } from "../stores/branch.svelte.js";
