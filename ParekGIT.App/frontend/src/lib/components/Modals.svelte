@@ -13,6 +13,8 @@
 	import BranchDeleteModal from "./modals/BranchDeleteModal.svelte";
 	import BranchForceDeleteModal from "./modals/BranchForceDeleteModal.svelte";
 	import BranchMergeModal from "./modals/BranchMergeModal.svelte";
+	import LicenseAddModal from "./modals/LicenseAddModal.svelte";
+	import GitIgnoreAddModal from "./modals/GitIgnoreAddModal.svelte";
 	import ChangeDiscardModal from "./modals/ChangeDiscardModal.svelte";
 	import ChangeDiscardSelectedModal from "./modals/ChangeDiscardSelectedModal.svelte";
 	import ChangesDiscardAllModal from "./modals/ChangesDiscardAllModal.svelte";
@@ -41,6 +43,10 @@
 		"branch-delete": BranchDeleteModal,
 		"branch-force-delete": BranchForceDeleteModal,
 		"branch-merge": BranchMergeModal,
+
+		// Branch files
+		"file-add-license": LicenseAddModal,
+		"file-add-gitignore": GitIgnoreAddModal,
 
 		// Change
 		"change-discard": ChangeDiscardModal,
