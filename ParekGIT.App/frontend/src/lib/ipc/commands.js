@@ -124,6 +124,27 @@ export function publishBranch() {
 	sendIpcMessage(IpcActions.BRANCH_PUBLISH, { repoPath: repo.path, branchName: branch.name });
 }
 
+export function addBranchLicense({ license, year = "", organization = "", project = "" }) {
+	if (!repo.path || !license) return;
+	sendIpcMessage(IpcActions.BRANCH_LICENSE_ADD, {
+		repoPath: repo.path,
+		license,
+		licenseYear: year,
+		licenseOrganization: organization,
+		licenseProject: project
+	});
+}
+
+export function addBranchGitIgnore(gitIgnore) {
+	if (!repo.path || !gitIgnore) return;
+	sendIpcMessage(IpcActions.BRANCH_GITIGNORE_ADD, { repoPath: repo.path, gitIgnore });
+}
+
+export function addBranchGitAttributes(gitAttributes) {
+	if (!repo.path || !gitAttributes) return;
+	sendIpcMessage(IpcActions.BRANCH_GITATTRIBUTES_ADD, { repoPath: repo.path, gitAttributes });
+}
+
 // Commit
 export function loadCommitDetails(commitHash) {
 	if (!repo.path) return;

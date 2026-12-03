@@ -57,6 +57,7 @@ export function registerHandlers() {
 		todos.reset();
 		view.reset();
 		applyBranch(p.branch);
+		branch.setBranchFiles(p.branchFiles);
 
 		refreshRepoState();
 		loadTodos();
@@ -86,6 +87,7 @@ export function registerHandlers() {
 	});
 	onIpc(IpcActions.REPO_STATUS_LOADED, (p) => {
 		changes.setFiles(p.files);
+		if (p.branchFiles) branch.setBranchFiles(p.branchFiles);
 		if (!changes.selectedPath) diff.reset();
 	});
 	onIpc(IpcActions.REPO_FILES_CHANGED, (p) => {
@@ -114,6 +116,7 @@ export function registerHandlers() {
 		todos.reset();
 		view.reset();
 		applyBranch(p.branch);
+		if (p.branchFiles) branch.setBranchFiles(p.branchFiles);
 
 		refreshRepoState();
 		loadTodos();
@@ -146,6 +149,18 @@ export function registerHandlers() {
 	});
 	onIpc(IpcActions.BRANCH_HISTORY_APPENDED, (p) => {
 		history.appendCommits(p.commits);
+	});
+	onIpc(IpcActions.BRANCH_LICENSE_ADDED, (p) => {
+		if (p.branchFiles) branch.setBranchFiles(p.branchFiles);
+		loadRepoStatus();
+	});
+	onIpc(IpcActions.BRANCH_GITIGNORE_ADDED, (p) => {
+		if (p.branchFiles) branch.setBranchFiles(p.branchFiles);
+		loadRepoStatus();
+	});
+	onIpc(IpcActions.BRANCH_GITATTRIBUTES_ADDED, (p) => {
+		if (p.branchFiles) branch.setBranchFiles(p.branchFiles);
+		loadRepoStatus();
 	});
 
 	// Commit
