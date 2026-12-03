@@ -25,7 +25,7 @@ namespace ParekGIT.Core.Git.Parsers
 					email = parts[1].Trim();
 			}
 
-			return new GitConfigInfo { Name = name, Email = email };
+			return new GitConfigInfo(name, email);
 		}
 	}
 }

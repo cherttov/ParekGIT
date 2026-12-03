@@ -26,13 +26,7 @@ namespace ParekGIT.Core.Git.Parsers
 				var branchMatch = _branchPattern.Match(message);
 				string branchName = branchMatch.Success ? branchMatch.Groups[1].Value : string.Empty;
 
-				stashes.Add(new GitStash
-				{
-					Selector = selector,
-					CommitHash = commitHash,
-					Message = message,
-					BranchName = branchName
-				});
+				stashes.Add(new GitStash(selector, commitHash, message, branchName));
 			}
 
 			return stashes;

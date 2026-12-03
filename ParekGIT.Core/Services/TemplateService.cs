@@ -26,7 +26,7 @@ namespace ParekGIT.Core.Services
 		public BranchFilesInfo GetBranchFilesInfo(string repoPath)
 		{
 			if (string.IsNullOrWhiteSpace(repoPath) || !_fileSystem.DirectoryExists(repoPath))
-				return new BranchFilesInfo { HasLicense = false, HasGitIgnore = false, HasGitAttributes = false };
+				return new BranchFilesInfo(false, false, false);
 
 			return new BranchFilesInfo
 			{

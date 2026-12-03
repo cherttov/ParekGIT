@@ -35,7 +35,7 @@ namespace ParekGIT.Bridge.Handlers
 				_window.SendIpc("REPO_STATUS_LOADED", new
 				{
 					files = Array.Empty<GitFileStatus>(),
-					branchFiles = new BranchFilesInfo { HasLicense = false, HasGitIgnore = false, HasGitAttributes = false }
+					branchFiles = new BranchFilesInfo(false, false, false)
 				});
 				return;
 			}

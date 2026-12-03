@@ -9,7 +9,7 @@ namespace ParekGIT.Core.Git.Parsers
 		{
 			var lines = GitParserHelper.SplitLines(rawOutput);
 			if (lines.Length == 0) 
-				return new CommitDetailsResult { Author = "Unknown", Message = string.Empty, Files = [] };
+				return new CommitDetailsResult("Unknown", string.Empty, []);
 
 			var headerParts = lines[0].Split('\x1f', 2);
 			string author = headerParts[0].Trim();
@@ -28,12 +28,7 @@ namespace ParekGIT.Core.Git.Parsers
 				});
 			}
 
-			return new CommitDetailsResult
-			{
-				Author = author,
-				Message = message,
-				Files = files
-			};
+			return new CommitDetailsResult(author, message, files);
 		}
 	}
 }
