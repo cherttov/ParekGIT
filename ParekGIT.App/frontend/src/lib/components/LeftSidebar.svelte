@@ -3,6 +3,8 @@
 	import { fetchRepo, publishBranch, pullRepo, pushRepo } from "../ipc/commands.js";
 	import { modal } from "../stores/modal.svelte.js";
 	import { branch } from "../stores/branch.svelte.js";
+	import { contextMenu } from "../stores/contextMenu.svelte.js";
+	import { addFileMenuItems } from "./menus/addFileContextMenu.js";
 
 	const hasRepo = $derived(repo.path !== "");
 
@@ -35,8 +37,8 @@
 <div class="sidebar">
 	<!-- Add Btn -->
 	<button class="sidebar-btn" title="Add file"
-			disabled={true}
-			onclick={() => { }}>
+			disabled={!hasRepo || !branch.name || branch.isDetached}
+			onclick={(e) => contextMenu.open(e, addFileMenuItems(branch))}>
 		<div class="ui-icon btn-icon icon-add"></div>
 	</button>
 
