@@ -1,4 +1,5 @@
 ﻿using ParekGIT.Core.Interfaces;
+using ParekGIT.Core.Models;
 
 namespace ParekGIT.Core.Services
 {
@@ -21,18 +22,39 @@ namespace ParekGIT.Core.Services
 			_licenseTemplatesDir = Path.Combine(baseDir, "wwwroot", "templates", "license");
 		}
 
+		// Public methods
+		public BranchFilesInfo GetBranchFilesInfo(string repoPath)
+		{
+			if (string.IsNullOrWhiteSpace(repoPath) || !_fileSystem.DirectoryExists(repoPath))
+				return new BranchFilesInfo { HasLicense = false, HasGitIgnore = false, HasGitAttributes = false };
+
+			return new BranchFilesInfo
+			{
+				HasLicense = _fileSystem.FileExists(Path.Combine(repoPath, "LICENSE")),
+				HasGitIgnore = _fileSystem.FileExists(Path.Combine(repoPath, ".gitignore")),
+				HasGitAttributes = _fileSystem.FileExists(Path.Combine(repoPath, ".gitattributes"))
+			};
+		}
+
 		public async Task WriteGitIgnoreAsync(string repoPath, string templateName)
 		{
+			string destinationPath = Path.Combine(repoPath, ".gitignore");
+			if (_fileSystem.FileExists(destinationPath))
+				throw new InvalidOperationException("A '.gitignore' file already exists on this branch.");
+
 			string templatePath = ResolveTemplatePath(_gitIgnoreTemplatesDir, templateName, "GitIgnore");
 			string content = await _fileSystem.ReadAllTextAsync(templatePath);
 
-			string destinationPath = Path.Combine(repoPath, ".gitignore");
 			await _fileSystem.WriteAllTextAsync(destinationPath, content);
 		}
 
 		public async Task WriteLicenseAsync(string repoPath, string templateName, string year, string organization, string project)
 		{
-			string templatePath = ResolveTemplatePath(_licenseTemplatesDir, templateName, "License");
+			string destinationPath = Path.Combine(repoPath, "LICENSE");
+			if (_fileSystem.FileExists(destinationPath))
+				throw new InvalidOperationException("A 'LICENSE' file already exists on this branch.");
+
+			string templatePath = ResolveTemplatePath(_licenseTemplatesDir, templateName, "LICENSE");
 			string content = await _fileSystem.ReadAllTextAsync(templatePath);
 
 			// Replace placeholders
@@ -45,7 +67,6 @@ namespace ParekGIT.Core.Services
 			if (content.Contains("{{") && content.Contains("}}"))
 				await _logger.LogWarningAsync($"Template '{templateName}' may contain unhandled placeholders after substitution.");
 
-			string destinationPath = Path.Combine(repoPath, "LICENSE");
 			await _fileSystem.WriteAllTextAsync(destinationPath, content);
 		}
 
