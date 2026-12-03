@@ -17,12 +17,13 @@ namespace ParekGIT.Bridge.Handlers
 		private readonly IGitBranchService _branchService;
 		private readonly IRepositoryWatcher _repoWatcher;
 		private readonly IFileSystemService _fileSystem;
+		private readonly ITemplateService _templateService;
 
 		public string Action => "REPO_OPEN";
 
 		// Constructor
 		public RepoOpenHandler(PhotinoWindow window, IRepositoryStore repoStore, ISettingsStore settingsStore,
-			IGitBranchService branchService, IRepositoryWatcher repoWatcher, IFileSystemService fileSystem)
+			IGitBranchService branchService, IRepositoryWatcher repoWatcher, IFileSystemService fileSystem, ITemplateService templateService)
 		{
 			_window = window;
 			_repoStore = repoStore;
@@ -30,6 +31,7 @@ namespace ParekGIT.Bridge.Handlers
 			_branchService = branchService;
 			_repoWatcher = repoWatcher;
 			_fileSystem = fileSystem;
+			_templateService = templateService;
 		}
 
 		public async Task ExecuteAsync(JsonElement payload)
@@ -67,8 +69,11 @@ namespace ParekGIT.Bridge.Handlers
 				return true;
 			});
 
+			// Get files info (hasLicense, hasGitignore, hasAttributes)
+			BranchFilesInfo branchFiles = _templateService.GetBranchFilesInfo(repoPath);
+
 			// Response
-			_window.SendIpc("REPO_OPENED", new { repo, branch, branches });
+			_window.SendIpc("REPO_OPENED", new { repo, branch, branches, branchFiles });
 		}
 	}
 }

@@ -12,15 +12,17 @@ namespace ParekGIT.Bridge.Handlers
 		private readonly PhotinoWindow _window;
 		private readonly IGitStatusService _statusService;
 		private readonly IFileSystemService _fileSystem;
+		private readonly ITemplateService _templateService;
 
 		public string Action => "REPO_STATUS_LOAD";
 
 		// Constructor
-		public RepoStatusLoadHandler(PhotinoWindow window, IGitStatusService statusService, IFileSystemService fileSystem)
+		public RepoStatusLoadHandler(PhotinoWindow window, IGitStatusService statusService, IFileSystemService fileSystem, ITemplateService templateService)
 		{
 			_window = window;
 			_statusService = statusService;
 			_fileSystem = fileSystem;
+			_templateService = templateService;
 		}
 
 		public async Task ExecuteAsync(JsonElement payload)
@@ -30,14 +32,19 @@ namespace ParekGIT.Bridge.Handlers
 			// Invalid repoPath -> empty response
 			if (string.IsNullOrEmpty(repoPath) || !_fileSystem.DirectoryExists(repoPath))
 			{
-				_window.SendIpc("REPO_STATUS_LOADED", new { files = Array.Empty<GitFileStatus>() });
+				_window.SendIpc("REPO_STATUS_LOADED", new
+				{
+					files = Array.Empty<GitFileStatus>(),
+					branchFiles = new BranchFilesInfo { HasLicense = false, HasGitIgnore = false, HasGitAttributes = false }
+				});
 				return;
 			}
 
 			IEnumerable<GitFileStatus> files = await _statusService.GetStatusAsync(repoPath);
+			BranchFilesInfo branchFiles = _templateService.GetBranchFilesInfo(repoPath);
 
 			// Response
-			_window.SendIpc("REPO_STATUS_LOADED", new { files });
+			_window.SendIpc("REPO_STATUS_LOADED", new { files, branchFiles });
 		}
 	}
 }
