@@ -14,8 +14,8 @@ export function addFileMenuItems(b) {
 		},
 		{
 			label: "Add .gitattributes...",
-			disabled: true,
-			onclick: () => {}
+			disabled: b.hasGitAttributes,
+			onclick: () => modal.open("file-add-gitattributes")
 		},
 	];
 }

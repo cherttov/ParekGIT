@@ -140,9 +140,14 @@ export function addBranchGitIgnore(gitIgnore) {
 	sendIpcMessage(IpcActions.BRANCH_GITIGNORE_ADD, { repoPath: repo.path, gitIgnore });
 }
 
-export function addBranchGitAttributes(gitAttributes) {
+export function addBranchGitAttributes({ gitAttributes, eol = "lf", customRules = "" }) {
 	if (!repo.path || !gitAttributes) return;
-	sendIpcMessage(IpcActions.BRANCH_GITATTRIBUTES_ADD, { repoPath: repo.path, gitAttributes });
+	sendIpcMessage(IpcActions.BRANCH_GITATTRIBUTES_ADD, {
+		repoPath: repo.path,
+		gitAttributes,
+		eol,
+		customRules
+	});
 }
 
 // Commit

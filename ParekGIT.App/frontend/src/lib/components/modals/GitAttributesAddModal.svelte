@@ -1,0 +1,85 @@
+<script>
+	import Modal from "../Modal.svelte";
+	import { addBranchGitAttributes } from "../../ipc/commands";
+	import { gitAttributes, gitAttributeEols } from "../../utils/templates";
+
+	let { open = false, onclose } = $props();
+
+	const blank = () => ({ gitAttributes: "", eol: "lf", customRules: "" });
+	let form = $state(blank());
+	let selectEl;
+
+	const isValid = $derived(form.gitAttributes !== "" &&
+		(!isCustomOnly || form.customRules.trim() !== "")
+	);
+	const isCustomOnly = $derived(form.gitAttributes === "custom");
+
+	$effect(() => {
+		if (!open) return;
+		form = blank();
+		const t = setTimeout(() => selectEl?.focus(), 100);
+		return () => clearTimeout(t);
+	});
+
+	function confirm() {
+		if (!isValid) return;
+		addBranchGitAttributes({
+			gitAttributes: form.gitAttributes,
+			eol: form.eol,
+			customRules: form.customRules.trim()
+		});
+		onclose?.();
+	}
+
+	function handleKeydown(e) {
+		if (e.key === "Enter" && !e.isComposing) confirm();
+	}
+</script>
+
+<Modal
+	{open}
+	title="Add .gitattributes"
+	confirmText="Add .gitattributes"
+	confirmDisabled={!isValid}
+	onconfirm={confirm}
+	{onclose}
+>
+	<div class="modal-row">
+		<label for="gitattributes-add-template">Template</label>
+		<select class="ui-input" id="gitattributes-add-template"
+				bind:value={form.gitAttributes} bind:this={selectEl}
+		>
+			<option value="" disabled selected>Select template...</option>
+			{#each gitAttributes as [value, label] (value)}
+				<option {value}>{label}</option>
+			{/each}
+		</select>
+	</div>
+	
+	<div class="modal-row">
+		<label for="gitattributes-add-eol">Line endings</label>
+		<select class="ui-input" id="gitattributes-add-eol"
+				disabled={isCustomOnly} bind:value={form.eol}
+		>
+			{#each gitAttributeEols as [value, label] (value)}
+				<option {value}>{label}</option>
+			{/each}
+		</select>
+	</div>
+
+	<div class="modal-row">
+		<label for="gitattributes-add-custom">
+			{isCustomOnly ? "Rules" : "Extra rules (optional)"}
+		</label>
+		<textarea class="ui-input custom-rules" id="gitattributes-add-custom"
+				rows="4" placeholder={"*.bin binary\n*.sh text eol=lf"} bind:value={form.customRules}>
+		</textarea>
+	</div>
+</Modal>
+
+<style>
+	.custom-rules {
+		resize: vertical;
+		min-height: 72px;
+	}
+</style>
