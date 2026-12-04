@@ -16,6 +16,7 @@
 
 	$effect(() => {
 		if (!open) return;
+		if (textareaEl) textareaEl.style.height = "";
 		form = blank();
 		const t = setTimeout(() => selectEl?.focus(), 100);
 		return () => clearTimeout(t);
@@ -29,10 +30,6 @@
 			customRules: form.customRules.trim()
 		});
 		onclose?.();
-	}
-
-	function handleKeydown(e) {
-		if (e.key === "Enter" && !e.isComposing) confirm();
 	}
 
 	function autoResize() {
