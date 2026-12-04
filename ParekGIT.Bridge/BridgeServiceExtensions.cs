@@ -49,6 +49,7 @@ namespace ParekGIT.Bridge
 			services.AddSingleton<IMessageHandler, BranchPublishHandler>();
 			services.AddSingleton<IMessageHandler, BranchLicenseAddHandler>();
 			services.AddSingleton<IMessageHandler, BranchGitIgnoreAddHandler>();
+			services.AddSingleton<IMessageHandler, BranchGitAttributesAddHandler>();
 
 			// Commit
 			services.AddSingleton<IMessageHandler, CommitDetailsLoadHandler>();
