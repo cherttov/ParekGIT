@@ -99,6 +99,7 @@
 		background-color: var(--bg-panel);
 		border-radius: 4px;
 		width: 400px;
+		max-height: calc(100vh - 32px);
 		display: flex;
 		flex-direction: column;
 		transform: scale(0.95);
@@ -143,6 +144,8 @@
 		flex-direction: column;
 		gap: 12px;
 		padding: 16px;
+		min-height: 0;
+		overflow-y: auto;
 	}
 
 	.modal-footer {

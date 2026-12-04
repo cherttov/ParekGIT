@@ -7,7 +7,7 @@
 
 	const blank = () => ({ gitAttributes: "", eol: "lf", customRules: "" });
 	let form = $state(blank());
-	let selectEl;
+	let selectEl, textareaEl;
 
 	const isValid = $derived(form.gitAttributes !== "" &&
 		(!isCustomOnly || form.customRules.trim() !== "")
@@ -33,6 +33,14 @@
 
 	function handleKeydown(e) {
 		if (e.key === "Enter" && !e.isComposing) confirm();
+	}
+
+	function autoResize() {
+		if (!textareaEl) return;
+		if (textareaEl.scrollHeight > textareaEl.clientHeight) {
+			const border = textareaEl.offsetHeight - textareaEl.clientHeight;
+			textareaEl.style.height = `${textareaEl.scrollHeight + border}px`;
+		}
 	}
 </script>
 
@@ -72,7 +80,8 @@
 			{isCustomOnly ? "Rules" : "Extra rules (optional)"}
 		</label>
 		<textarea class="ui-input custom-rules" id="gitattributes-add-custom"
-				rows="4" placeholder={"*.bin binary\n*.sh text eol=lf"} bind:value={form.customRules}>
+				rows="4" placeholder={"*.bin binary\n*.sh text eol=lf"}
+				bind:value={form.customRules} bind:this={textareaEl} oninput={autoResize}>
 		</textarea>
 	</div>
 </Modal>
@@ -81,5 +90,7 @@
 	.custom-rules {
 		resize: vertical;
 		min-height: 72px;
+		max-height: calc(100vh - 340px);
+		overflow-y: auto;
 	}
 </style>
