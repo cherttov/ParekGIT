@@ -1,3 +1,10 @@
+export const licenses = [
+	["mit", "MIT License"],
+	["gpl3", "GNU GPLv3"],
+	["apache2", "Apache License 2.0"],
+	["gpl2", "GNU GPLv2"]
+];
+
 export const gitIgnores = [
 	["angular", "Angular"],
 	["cpp", "C++"],
@@ -27,9 +34,13 @@ export const gitIgnores = [
 	["zig", "Zig"]
 ];
 
-export const licenses = [
-	["mit", "MIT License"],
-	["gpl3", "GNU GPLv3"],
-	["apache2", "Apache License 2.0"],
-	["gpl2", "GNU GPLv2"]
+export const gitAttributes = [
+	["default", "Default (Auto text normalization)"],
+	["custom", "Custom"]
+];
+
+export const gitAttributeEols = [
+	["lf", "LF (Unix / macOS / cross-platform)"],
+	["crlf", "CRLF (Windows)"],
+	["auto", "Auto (Git native)"]
 ];
