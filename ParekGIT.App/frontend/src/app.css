@@ -226,6 +226,19 @@ textarea:focus {
 	display: none;
 }
 
+.scroll-wrapper.textarea-wrapper {
+	flex: none;
+}
+
+.scroll-textarea {
+	scrollbar-width: none;
+	padding-right: 10px;
+}
+
+.scroll-textarea::-webkit-scrollbar {
+	display: none;
+}
+
 /* ====================== SHARED DROPDOWNS (Topbar & DetailsViewer)  ====================== */
 .dropdown-backdrop {
 	visibility: hidden;

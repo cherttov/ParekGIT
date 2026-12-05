@@ -1,5 +1,5 @@
 <script>
-	let { container } = $props();
+	let { container, value = undefined } = $props();
 
 	const scrollbarEdgePadding = 6;
 	const scrollbarMinThumbHeight = 30;
@@ -61,6 +61,7 @@
 	$effect(() => {
 		if (!container) return;
 		container.addEventListener("scroll", update);
+		container.addEventListener("input", update);
 
 		const ro = new ResizeObserver(update);
 		ro.observe(container);
@@ -71,9 +72,15 @@
 		update();
 		return () => {
 			container.removeEventListener("scroll", update);
+			container.removeEventListener("input", update);
 			ro.disconnect();
 			mo.disconnect();
 		};
+	});
+
+	$effect(() => {
+		value;
+		update();
 	});
 </script>
 

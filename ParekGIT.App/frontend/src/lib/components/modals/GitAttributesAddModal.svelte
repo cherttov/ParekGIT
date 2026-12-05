@@ -1,5 +1,6 @@
 <script>
 	import Modal from "../Modal.svelte";
+	import CustomScrollbar from "../CustomScrollbar.svelte";
 	import { addBranchGitAttributes } from "../../ipc/commands";
 	import { gitAttributes, gitAttributeEols } from "../../utils/templates";
 
@@ -7,7 +8,8 @@
 
 	const blank = () => ({ gitAttributes: "", eol: "lf", customRules: "" });
 	let form = $state(blank());
-	let selectEl, textareaEl;
+	let selectEl;
+	let textareaEl = $state(null);
 
 	const isValid = $derived(form.gitAttributes !== "" &&
 		(!isCustomOnly || form.customRules.trim() !== "")
@@ -16,8 +18,8 @@
 
 	$effect(() => {
 		if (!open) return;
-		if (textareaEl) textareaEl.style.height = "";
 		form = blank();
+		if (textareaEl) textareaEl.style.height = "";
 		const t = setTimeout(() => selectEl?.focus(), 100);
 		return () => clearTimeout(t);
 	});
@@ -76,10 +78,13 @@
 		<label for="gitattributes-add-custom">
 			{isCustomOnly ? "Rules" : "Extra rules (optional)"}
 		</label>
-		<textarea class="ui-input custom-rules" id="gitattributes-add-custom"
-				rows="4" placeholder={"*.bin binary\n*.sh text eol=lf"}
-				bind:value={form.customRules} bind:this={textareaEl} oninput={autoResize}>
-		</textarea>
+		<div class="scroll-wrapper textarea-wrapper">
+			<textarea class="ui-input custom-rules scroll-textarea" id="gitattributes-add-custom"
+					rows="4" placeholder={"*.bin binary\n*.sh text eol=lf"}
+					bind:value={form.customRules} bind:this={textareaEl} oninput={autoResize}>
+			</textarea>
+			<CustomScrollbar container={textareaEl} value={form.customRules} />
+		</div>
 	</div>
 </Modal>
 

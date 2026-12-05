@@ -1,4 +1,6 @@
 <script>
+	import CustomScrollbar from "./CustomScrollbar.svelte";
+	import StatusBadge from "./StatusBadge.svelte";
 	import { changes } from "../stores/changes.svelte";
 	import { branch } from "../stores/branch.svelte";
 	import { commit } from "../stores/commit.svelte";
@@ -6,11 +8,10 @@
 	import { changeMenuItems, changesMasterMenuItems } from "./menus/changesContextMenu";
 	import { commitChanges, loadChangeDiff } from "../ipc/commands";
 	import { diff } from "../stores/diff.svelte";
-	import CustomScrollbar from "./CustomScrollbar.svelte";
-	import StatusBadge from "./StatusBadge.svelte";
 
 	let { active = false } = $props();
 	let listEl = $state(null);
+	let descEl = $state(null);
 	const count = $derived(changes.files.length);
 
 	const checkedCount = $derived(changes.checkedPaths.length);
@@ -54,7 +55,12 @@
 
 	<div class="commit-form">
 		<input type="text" class="ui-input message-input" placeholder="Message (required)" bind:value={commit.message} />
-		<textarea class="ui-input description-input" placeholder="Description" bind:value={commit.description}></textarea>
+		<div class="scroll-wrapper textarea-wrapper">
+			<textarea class="ui-input description-input scroll-textarea" placeholder="Description"
+					bind:value={commit.description} bind:this={descEl}></textarea>
+			<CustomScrollbar container={descEl} value={commit.description} />
+		</div>
+		
 		<button class="ui-btn ui-btn-primary commit-btn" disabled={!canCommit} onclick={commitChanges}>
 			{#if !branch.name}
 				Loading...
