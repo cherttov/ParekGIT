@@ -37,7 +37,8 @@
 <div class="sidebar">
 	<!-- Add Btn -->
 	<button class="sidebar-btn" title="Add file"
-			disabled={!hasRepo || !branch.name || branch.isDetached}
+			disabled={!hasRepo || !branch.name || branch.isDetached ||
+					  (branch.hasLicense && branch.hasGitIgnore && branch.hasGitAttributes)}
 			onclick={(e) => contextMenu.open(e, addFileMenuItems(branch))}>
 		<div class="ui-icon btn-icon icon-add"></div>
 	</button>
