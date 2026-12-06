@@ -29,12 +29,16 @@
 	{onclose}
 >
 	<div class="modal-row">
-		<label for="settings-theme-select">Theme: </label>
-		<select class="ui-input" id="settings-theme-select" bind:value={theme}>
-			{#each app.themes as t (t.id)}
-				<option value={t.id}>{t.name}</option>
-			{/each}
-		</select>
+		<label for="settings-theme-select">Theme</label>
+		<div class="modal-field-row">
+			<select class="ui-input" id="settings-theme-select" bind:value={theme}>
+				{#each app.themes as t (t.id)}
+					<option value={t.id}>{t.name}</option>
+				{/each}
+			</select>
+			<button class="ui-btn ui-btn-ghost" onclick={() => showInExplorer("%THEMES%")}>Browse</button>
+		</div>
+		
 	</div>
 
 	<div class="modal-row">

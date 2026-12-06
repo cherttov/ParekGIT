@@ -25,12 +25,19 @@ namespace ParekGIT.Bridge.Handlers
 			string rawPath = payload.GetRequiredString("path");
 			if (string.IsNullOrEmpty(rawPath)) return Task.CompletedTask;
 
-			if (rawPath == "%APP_DATA%")
+			string? specialDir = rawPath switch
 			{
-				rawPath = _appDataPaths.GetLogDirectory();
+				"%APP_DATA%" => _appDataPaths.GetLogDirectory(),
+				"%THEMES%" => _appDataPaths.GetThemesDirectory(),
+				_ => null
+			};
 
-				if (!_fileSystem.DirectoryExists(rawPath))
-					throw new Exception("Couldn't resolve the path of ParekGIT local app data.");
+			if (specialDir is not null)
+			{
+				if (!_fileSystem.DirectoryExists(specialDir))
+					throw new Exception("Couldn't resolve the path of ParekGIT special directory.");
+
+				rawPath = specialDir;
 			}
 
 			string normalizedPath = Path.GetFullPath(rawPath);
