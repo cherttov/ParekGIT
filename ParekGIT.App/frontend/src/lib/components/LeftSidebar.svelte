@@ -8,6 +8,12 @@
 
 	const hasRepo = $derived(repo.path !== "");
 
+	let fetchIconEl = $state(null);
+	let fetchAnim = null;
+	let animFrom = -45;
+	let animTo = 315;
+	let wasFetching = false;
+
 	const syncState = $derived.by(() => {
 		if (!hasRepo || !branch.name || branch.isDetached || !repo.hasRemote) return "none";
 		if (!branch.hasUpstream) return "publish";
@@ -27,11 +33,49 @@
 		}
 	});
 
+	function currentFetchAngle() {
+		if (!fetchAnim) return -45;
+		const progress = fetchAnim.effect?.getComputedTiming().progress ?? 0;
+		const deg = animFrom + progress * (animTo - animFrom);
+		const offset = ((deg + 45) % 360 + 360) % 360;
+		return -45 + offset;
+	}
+
 	function pushPullPublish() {
 		if (syncState === "publish") publishBranch();
 		else if (syncState === "pull") pullRepo();
 		else if (syncState === "push") pushRepo();
 	}
+
+	$effect(() => {
+		const isFetching = repo.fetching;
+		if (!fetchIconEl || isFetching === wasFetching) return;
+		wasFetching = isFetching;
+
+		const angle = currentFetchAngle();
+		fetchAnim?.cancel();
+
+		if (isFetching) {
+			animFrom = angle;
+			animTo = angle + 360;
+			fetchAnim = fetchIconEl.animate(
+				[{ transform: `rotate(${animFrom}deg)` }, { transform: `rotate(${animTo}deg)` }],
+				{ duration: 1000, iterations: Infinity }
+			);
+		} else {
+			animFrom = angle;
+			animTo = 315;
+			const remaining = (315 - angle) / 360;
+			const anim = fetchIconEl.animate(
+				[{ transform: `rotate(${angle}deg)` }, { transform: `rotate(315deg)` }],
+				{ duration: Math.max(80, remaining * 800), easing: "cubic-bezier(0.25, 0.45, 0.45, 0.95)" }
+			);
+			fetchAnim = anim;
+			anim.onfinish = () => {
+				if (fetchAnim === anim) fetchAnim = null;
+			};
+		}
+	});
 </script>
 
 <div class="sidebar">
@@ -86,7 +130,7 @@
 			class:fetching={repo.fetching}
 			disabled={!hasRepo || !repo.hasRemote}
 			onclick={fetchRepo}>
-		<div class="ui-icon btn-icon icon-fetch"></div>
+		<div class="ui-icon btn-icon icon-fetch" bind:this={fetchIconEl}></div>
 	</button>
 
 	<!-- Settings Btn -->
@@ -164,18 +208,9 @@
 		transform: rotate(0deg);
 	}
 
-	@keyframes spin-fetch {
-		from { transform: rotate(-45deg); }
-		to   { transform: rotate(315deg); }
-	}
-
 	.sidebar-btn.fetching {
 		background-color: var(--bg-active);
 		color: var(--accent);
 		pointer-events: none;
-	}
-
-	.sidebar-btn.fetching .icon-fetch {
-		animation: spin-fetch 1s linear infinite;
 	}
 </style>
