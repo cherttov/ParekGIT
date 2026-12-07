@@ -64,9 +64,14 @@ export function openRepoTerminal(repoPath) {
 }
 
 // Branch
-export function checkoutBranch(b) {
+export function checkoutBranch(b, stashChanges = false) {
 	if (!repo.path || b.isDetached || branch.name === b.name) return;
-	sendIpcMessage(IpcActions.BRANCH_CHECKOUT, { repoPath: repo.path, branchName: b.name, isRemote: b.isRemote });
+	sendIpcMessage(IpcActions.BRANCH_CHECKOUT, {
+		repoPath: repo.path,
+		branchName: b.name,
+		isRemote: b.isRemote,
+		stashChanges
+	});
 }
 
 export function loadBranches() {
