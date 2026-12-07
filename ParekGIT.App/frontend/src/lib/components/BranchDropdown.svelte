@@ -6,6 +6,7 @@
 	import { modal } from "../stores/modal.svelte";
 	import { contextMenu } from "../stores/contextMenu.svelte";
 	import { branchMenuItems } from "./menus/branchContextMenu";
+	import { changes } from "../stores/changes.svelte";
 	import CustomScrollbar from "./CustomScrollbar.svelte";
 
 	let { show = false, onclose } = $props();
@@ -19,8 +20,16 @@
 	);
 
 	function selectBranch(b) {
-		checkoutBranch(b);
 		onclose?.();
+
+		if (!repo.path || b.isDetached || branch.name === b.name) return;
+
+		if (changes.files.length > 0) {
+			modal.open("branch-checkout-warning", { branch: b});
+			return;
+		}
+
+		checkoutBranch(b);
 	}
 
 	function newBranch() {
