@@ -11,15 +11,17 @@ namespace ParekGIT.Bridge.Handlers
 	{
 		private readonly PhotinoWindow _window;
 		private readonly IGitBranchService _branchService;
+		private readonly IGitStashService _stashService;
 		private readonly ITemplateService _templateService;
 
 		public string Action => "BRANCH_CHECKOUT";
 
 		// Constructor
-		public BranchCheckoutHandler(PhotinoWindow window, IGitBranchService branchService, ITemplateService templateService)
+		public BranchCheckoutHandler(PhotinoWindow window, IGitBranchService branchService, IGitStashService stashService, ITemplateService templateService)
 		{
 			_window = window;
 			_branchService = branchService;
+			_stashService = stashService;
 			_templateService = templateService;
 		}
 
@@ -28,6 +30,11 @@ namespace ParekGIT.Bridge.Handlers
 			string repoPath = payload.GetRequiredString("repoPath");
 			string branchName = payload.GetRequiredString("branchName");
 			bool isRemote = payload.GetOptionalBool("isRemote");
+			bool stashChanges = payload.GetOptionalBool("stashChanges");
+
+			// Stash all changes
+			if (stashChanges)
+				await _stashService.StashSaveAsync(repoPath, string.Empty, []);
 
 			// Change branch in git
 			await _branchService.CheckoutBranchAsync(repoPath, branchName, isRemote);
