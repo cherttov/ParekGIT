@@ -64,6 +64,7 @@
 	title="Create a new repository"
 	confirmText="Create repository"
 	confirmDisabled={!isValid}
+	bodyStyle="overflow: visible"
 	onconfirm={confirm}
 	{onclose}
 >
