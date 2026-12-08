@@ -1,6 +1,7 @@
 <Solution>
+  <Project Path="ParekGIT.App/ParekGIT.App.csproj" />
   <Project Path="ParekGIT.Bridge/ParekGIT.Bridge.csproj" />
+  <Project Path="ParekGIT.Core.Tests/ParekGIT.Core.Tests.csproj" Id="ed38bf8f-e957-4ca5-8dcb-e88018561816" />
   <Project Path="ParekGIT.Core/ParekGIT.Core.csproj" />
   <Project Path="ParekGIT.Data/ParekGIT.Data.csproj" />
-  <Project Path="ParekGIT.App/ParekGIT.App.csproj" />
 </Solution>
