@@ -1,5 +1,4 @@
-﻿using ParekGIT.Core.Git.Executor;
-using ParekGIT.Core.Git.Parsers;
+﻿using ParekGIT.Core.Git.Parsers;
 using ParekGIT.Core.Interfaces;
 using ParekGIT.Core.Models;
 
@@ -7,11 +6,11 @@ namespace ParekGIT.Core.Git.Services
 {
 	internal sealed class GitStatusService : IGitStatusService
 	{
-		private readonly GitCommandExecutor _executor;
+		private readonly IGitCommandExecutor _executor;
 		private readonly IFileSystemService _fileSystem;
 
 		// Constructor
-		public GitStatusService(GitCommandExecutor executor, IFileSystemService fileSystem)
+		public GitStatusService(IGitCommandExecutor executor, IFileSystemService fileSystem)
 		{
 			_executor = executor;
 			_fileSystem = fileSystem;

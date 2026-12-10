@@ -4,7 +4,7 @@ using ParekGIT.Core.Interfaces;
 
 namespace ParekGIT.Core.Git.Executor
 {
-	internal sealed class GitCommandExecutor
+	internal sealed class GitCommandExecutor : IGitCommandExecutor
 	{
 		private readonly IFileSystemService _fileSystem;
 

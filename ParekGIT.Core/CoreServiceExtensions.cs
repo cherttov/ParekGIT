@@ -10,7 +10,6 @@ namespace ParekGIT.Core
 	{
 		public static IServiceCollection AddCoreServices(this IServiceCollection services)
 		{
-			services.AddSingleton<GitCommandExecutor>();
 			services.AddSingleton<IAppDataPaths, AppDataPaths>();
 			services.AddSingleton<ILogger, FileLogger>();
 			services.AddSingleton<IFileSystemService, FileSystemService>();
@@ -24,6 +23,7 @@ namespace ParekGIT.Core
 
 		private static IServiceCollection AddGitServices(this IServiceCollection services)
 		{
+			services.AddSingleton<IGitCommandExecutor, GitCommandExecutor>();
 			services.AddSingleton<IGitStatusService, GitStatusService>();
 			services.AddSingleton<IGitBranchService, GitBranchService>();
 			services.AddSingleton<IGitHistoryService, GitHistoryService>();

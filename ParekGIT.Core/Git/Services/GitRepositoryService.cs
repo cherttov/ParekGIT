@@ -1,5 +1,4 @@
-﻿using ParekGIT.Core.Git.Executor;
-using ParekGIT.Core.Helpers;
+﻿using ParekGIT.Core.Helpers;
 using ParekGIT.Core.Interfaces;
 using ParekGIT.Core.Models;
 
@@ -7,13 +6,13 @@ namespace ParekGIT.Core.Git.Services
 {
 	internal sealed class GitRepositoryService : IGitRepositoryService
 	{
-		private readonly GitCommandExecutor _executor;
+		private readonly IGitCommandExecutor _executor;
 		private readonly ITemplateService _templateService;
 		private readonly IFileSystemService _fileSystem;
 		private readonly IGitConfigService _config;
 
 		// Constructor
-		public GitRepositoryService(GitCommandExecutor executor, ITemplateService templateService, IFileSystemService fileSystem, IGitConfigService config)
+		public GitRepositoryService(IGitCommandExecutor executor, ITemplateService templateService, IFileSystemService fileSystem, IGitConfigService config)
 		{
 			_executor = executor;
 			_templateService = templateService;

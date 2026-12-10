@@ -1,15 +1,14 @@
-﻿using ParekGIT.Core.Git.Executor;
-using ParekGIT.Core.Interfaces;
+﻿using ParekGIT.Core.Interfaces;
 
 namespace ParekGIT.Core.Git.Services
 {
 	internal sealed class GitWorkingTreeService : IGitWorkingTreeService
 	{
-		private readonly GitCommandExecutor _executor;
+		private readonly IGitCommandExecutor _executor;
 		private readonly IFileSystemService _fileSystem;
 
 		// Constructor
-		public GitWorkingTreeService(GitCommandExecutor executor, IFileSystemService fileSystem)
+		public GitWorkingTreeService(IGitCommandExecutor executor, IFileSystemService fileSystem)
 		{
 			_executor = executor;
 			_fileSystem = fileSystem;

@@ -1,14 +1,13 @@
-﻿using ParekGIT.Core.Git.Executor;
-using ParekGIT.Core.Interfaces;
+﻿using ParekGIT.Core.Interfaces;
 
 namespace ParekGIT.Core.Git.Services
 {
 	internal sealed class GitSyncService : IGitSyncService
 	{
-		private readonly GitCommandExecutor _executor;
+		private readonly IGitCommandExecutor _executor;
 
 		// Constructor
-		public GitSyncService(GitCommandExecutor executor)
+		public GitSyncService(IGitCommandExecutor executor)
 		{
 			_executor = executor;
 		}

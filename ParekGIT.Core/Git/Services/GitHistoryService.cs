@@ -1,5 +1,4 @@
-﻿using ParekGIT.Core.Git.Executor;
-using ParekGIT.Core.Git.Parsers;
+﻿using ParekGIT.Core.Git.Parsers;
 using ParekGIT.Core.Interfaces;
 using ParekGIT.Core.Models;
 
@@ -7,12 +6,12 @@ namespace ParekGIT.Core.Git.Services
 {
 	internal sealed class GitHistoryService : IGitHistoryService
 	{
-		private readonly GitCommandExecutor _executor;
+		private readonly IGitCommandExecutor _executor;
 		private readonly ILogger _logger;
 		private readonly IGitStatusService _status;
 
 		// Constructor
-		public GitHistoryService(GitCommandExecutor executor, ILogger logger, IGitStatusService status)
+		public GitHistoryService(IGitCommandExecutor executor, ILogger logger, IGitStatusService status)
 		{
 			_executor = executor;
 			_logger = logger;
