@@ -1,6 +1,6 @@
 ﻿using ParekGIT.Bridge.Interfaces;
 using ParekGIT.Bridge.Ipc;
-using ParekGIT.Core.Interfaces;
+using ParekGIT.Core.Interfaces.Git;
 using ParekGIT.Core.Models;
 using Photino.NET;
 using System.Text.Json;

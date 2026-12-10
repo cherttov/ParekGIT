@@ -1,5 +1,6 @@
 ﻿using ParekGIT.Core.Helpers;
 using ParekGIT.Core.Interfaces;
+using ParekGIT.Core.Interfaces.Git;
 using ParekGIT.Core.Models;
 
 namespace ParekGIT.Core.Git.Services

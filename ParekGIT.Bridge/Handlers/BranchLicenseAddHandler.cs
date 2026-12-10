@@ -2,6 +2,7 @@
 using ParekGIT.Bridge.Ipc;
 using ParekGIT.Core.Helpers;
 using ParekGIT.Core.Interfaces;
+using ParekGIT.Core.Interfaces.Git;
 using ParekGIT.Core.Models;
 using ParekGIT.Data.Interfaces;
 using Photino.NET;

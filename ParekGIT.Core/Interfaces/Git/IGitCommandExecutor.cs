@@ -1,4 +1,4 @@
-﻿namespace ParekGIT.Core.Interfaces
+﻿namespace ParekGIT.Core.Interfaces.Git
 {
 	internal interface IGitCommandExecutor
 	{

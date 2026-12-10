@@ -2,6 +2,7 @@
 using ParekGIT.Core.Git.Executor;
 using ParekGIT.Core.Git.Services;
 using ParekGIT.Core.Interfaces;
+using ParekGIT.Core.Interfaces.Git;
 using ParekGIT.Core.Services;
 
 namespace ParekGIT.Core

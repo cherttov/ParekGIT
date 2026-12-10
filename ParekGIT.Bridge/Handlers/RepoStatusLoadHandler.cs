@@ -4,6 +4,7 @@ using ParekGIT.Core.Models;
 using Photino.NET;
 using System.Text.Json;
 using ParekGIT.Bridge.Ipc;
+using ParekGIT.Core.Interfaces.Git;
 
 namespace ParekGIT.Bridge.Handlers
 {

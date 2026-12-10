@@ -1,6 +1,7 @@
 ﻿using CliWrap;
 using CliWrap.Buffered;
 using ParekGIT.Core.Interfaces;
+using ParekGIT.Core.Interfaces.Git;
 
 namespace ParekGIT.Core.Git.Executor
 {

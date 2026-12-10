@@ -1,4 +1,5 @@
 ﻿using ParekGIT.Core.Interfaces;
+using ParekGIT.Core.Interfaces.Git;
 
 namespace ParekGIT.Core.Git.Services
 {

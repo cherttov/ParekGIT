@@ -1,9 +1,9 @@
 ﻿using ParekGIT.Bridge.Interfaces;
-using ParekGIT.Core.Interfaces;
 using Photino.NET;
 using System.Text.Json;
 using ParekGIT.Data.Interfaces;
 using ParekGIT.Bridge.Ipc;
+using ParekGIT.Core.Interfaces.Git;
 
 namespace ParekGIT.Bridge.Handlers
 {
