@@ -51,6 +51,11 @@
 		commitDetails.loadingDiff = true;
 		loadCommitFileDiff(commitDetails.hash, file.path);
 	}
+
+	function getLineContent(line) {
+		const raw = line.type === "chunk" ? line.text : line.text.slice(2);
+		return raw.endsWith("\r") ? raw.slice(0, -1) : raw;
+	}
 </script>
 
 <svelte:window onclick={() => panelOpen = false} />
@@ -68,9 +73,22 @@
 
 	<div class="scroll-wrapper">
 		<div class="scroll-container viewer-scroll" bind:this={wrapperEl}>
-			<pre class="diff-content">{#if message
-			}<span class="diff-chunk">{message}</span>{:else if Array.isArray(lines) && commitDetails.selectedFile && !commitDetails.loading
-			}{#each lines as line}<span class="diff-{line.type}">{line.text}</span>{/each}{/if}</pre>
+			<div class="diff-content">
+				{#if message}
+					<div class="diff-line diff-chunk">{message}</div>
+				{:else if Array.isArray(lines) && commitDetails.selectedFile && !commitDetails.loading}
+					{#each lines as line}
+						{@const content = getLineContent(line)}
+						<div class="diff-line" class:diff-add={line.type === "add"} class:diff-remove={line.type === "remove"} class:diff-chunk={line.type === "chunk"}>
+							{#if content}
+								{content}
+							{:else}
+								<br />
+							{/if}
+						</div>
+					{/each}
+				{/if}
+			</div>
 		</div>
 		<CustomScrollbar container={wrapperEl} />
 	</div>
@@ -156,7 +174,41 @@
 	}
 
 	.viewer-scroll {
-		overflow: auto;
+		overflow-x: hidden;
+	}
+
+	.diff-content {
+		width: 100%;
+		min-width: 0;
+		white-space: normal;
+	}
+
+	.diff-line {
+		position: relative;
+		padding: 0 8px 0 calc(4px + 2ch);
+		white-space: break-spaces;
+		overflow-wrap: anywhere;
+	}
+
+	.diff-line.diff-chunk {
+		padding-left: 4px;
+	}
+
+	.diff-line.diff-add::before,
+	.diff-line.diff-remove::before {
+		position: absolute;
+		left: 4px;
+		top: 0;
+		user-select: none;
+		pointer-events: none;
+	}
+
+	.diff-line.diff-add::before {
+		content: "+";
+	}
+
+	.diff-line.diff-remove::before {
+		content: "-";
 	}
 
 	.details-footer {
