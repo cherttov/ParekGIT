@@ -7,7 +7,7 @@
 	import { contextMenu } from "../stores/contextMenu.svelte";
 	import { changeMenuItems, changesMasterMenuItems } from "./menus/changesContextMenu";
 	import { commitChanges, loadChangeDiff } from "../ipc/commands";
-	import { diff } from "../stores/diff.svelte";
+	import { changeDiff } from "../stores/changeDiff.svelte";
 
 	let { active = false } = $props();
 	let listEl = $state(null);
@@ -19,9 +19,9 @@
 
 	function onSelect(f) {
 		changes.select(f.path);
-		diff.filePath = f.path;
-		diff.loading = true;
-		diff.diffText = "";
+		changeDiff.filePath = f.path;
+		changeDiff.loading = true;
+		changeDiff.diffText = "";
 		loadChangeDiff(f.path);
 	}
 </script>

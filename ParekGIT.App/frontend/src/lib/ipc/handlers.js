@@ -19,7 +19,7 @@ import { view } from "../stores/view.svelte.js";
 import { commit } from "../stores/commit.svelte.js";
 import { history } from "../stores/history.svelte.js";
 import { commitDetails } from "../stores/commitDetails.svelte.js";
-import { diff } from "../stores/diff.svelte.js";
+import { changeDiff } from "../stores/changeDiff.svelte.js";
 
 export function registerHandlers() {
 	// App
@@ -52,7 +52,7 @@ export function registerHandlers() {
 		stashes.reset();
 		changes.reset();
 		history.reset();
-		diff.reset();
+		changeDiff.reset();
 		commitDetails.reset();
 		todos.reset();
 		view.reset();
@@ -88,7 +88,7 @@ export function registerHandlers() {
 	onIpc(IpcActions.REPO_STATUS_LOADED, (p) => {
 		changes.setFiles(p.files);
 		if (p.branchFiles) branch.setBranchFiles(p.branchFiles);
-		if (!changes.selectedPath) diff.reset();
+		if (!changes.selectedPath) changeDiff.reset();
 	});
 	onIpc(IpcActions.REPO_FILES_CHANGED, (p) => {
 		if (p.repoPath === repo.path) loadRepoStatus();
@@ -111,7 +111,7 @@ export function registerHandlers() {
 
 		changes.reset();
 		history.reset();
-		diff.reset();
+		changeDiff.reset();
 		commitDetails.reset();
 		todos.reset();
 		view.reset();
@@ -190,9 +190,9 @@ export function registerHandlers() {
 
 	// Change
 	onIpc(IpcActions.CHANGE_DIFF_LOADED, (p) => {
-		if (!diff.filePath) return;
-		diff.diffText = p.diffText ?? "";
-		diff.loading = false;
+		if (!changeDiff.filePath) return;
+		changeDiff.diffText = p.diffText ?? "";
+		changeDiff.loading = false;
 	});
 	onIpc(IpcActions.CHANGE_ALL_DISCARDED, () => {
 		loadRepoStatus();
@@ -296,7 +296,7 @@ function clearActiveRepo(repoPath) {
 	stashes.reset();
 	changes.reset();
 	history.reset();
-	diff.reset();
+	changeDiff.reset();
 	commitDetails.reset();
 	todos.reset();
 	view.reset();

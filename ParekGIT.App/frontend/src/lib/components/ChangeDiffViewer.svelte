@@ -1,15 +1,15 @@
 <script>
-	import { diff } from "../stores/diff.svelte";
+	import { changeDiff } from "../stores/changeDiff.svelte";
 	import { parseDiff, isBinary } from "../utils/parseDiff";
 	import CustomScrollbar from "./CustomScrollbar.svelte";
 
 	let wrapperEl = $state(null);
 	
-	const lines = $derived(diff.diffText ? parseDiff(diff.diffText) : null);
+	const lines = $derived(changeDiff.diffText ? parseDiff(changeDiff.diffText) : null);
 	const message = $derived.by(() => {
-		if (!diff.filePath) return "";
-		if (isBinary(diff.filePath)) return "Binary file changed (no preview available)";
-		if (diff.loading) return "Loading changes...";
+		if (!changeDiff.filePath) return "";
+		if (isBinary(changeDiff.filePath)) return "Binary file changed (no preview available)";
+		if (changeDiff.loading) return "Loading changes...";
 		if (lines === null) return "(No changes or binary file)";
 		if (lines === "binary") return "Binary file changed (no preview available)";
 		if (lines === "empty") return "Empty file (no content to preview)";
@@ -19,7 +19,7 @@
 
 <div class="viewer">
 	<div class="viewer-header">
-		<span class="filename">{diff.filePath || "Select a file to view changes"}</span>
+		<span class="filename">{changeDiff.filePath || "Select a file to view changes"}</span>
 	</div>
 
 	<div class="scroll-wrapper">

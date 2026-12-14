@@ -239,7 +239,7 @@ textarea:focus {
 	display: none;
 }
 
-/* ====================== SHARED DROPDOWNS (Topbar & DetailsViewer)  ====================== */
+/* ====================== SHARED DROPDOWNS (Topbar & DetailsDiffViewer)  ====================== */
 .dropdown-backdrop {
 	visibility: hidden;
 	opacity: 0;
@@ -334,7 +334,7 @@ textarea:focus {
 	flex: 1;
 }
 
-/* ====================== SHARED DIFF RENDERING (DiffViewer & DetailsViewer)  ====================== */
+/* ====================== SHARED DIFF RENDERING (ChangeDiffViewer & DetailsDiffViewer)  ====================== */
 .diff-content {
 	flex: 1;
 	margin: 0;

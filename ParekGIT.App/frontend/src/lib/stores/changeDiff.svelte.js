@@ -1,4 +1,4 @@
-export const diff = $state({
+export const changeDiff = $state({
 	filePath: "",
 	diffText: "",
 	loading: false,

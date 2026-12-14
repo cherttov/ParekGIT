@@ -1,16 +1,16 @@
 <script>
 	import { view } from "../stores/view.svelte";
-	import DiffViewer from "./DiffViewer.svelte";
-	import DetailsViewer from "./DetailsViewer.svelte";
+	import ChangeDiffViewer from "./ChangeDiffViewer.svelte";
+	import DetailsDiffViewer from "./DetailsDiffViewer.svelte";
 
 	let { el = $bindable() } = $props();
 </script>
 
 <div class="main-content" bind:this={el}>
 	{#if view.tab === "changes"}
-		<DiffViewer />
+		<ChangeDiffViewer />
 	{:else if view.tab === "history"}
-		<DetailsViewer />
+		<DetailsDiffViewer />
 	{/if}
 </div>
 
