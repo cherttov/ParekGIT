@@ -1,5 +1,5 @@
 # ParekGIT #
-Git GUI Client that's focused on simplicity
+Lightweight Git GUI Client
 
 - Still in development, open to suggestions
 - To support the project, please test out the application and report any bugs and/or missing features in [Issues](https://github.com/cherttov/ParekGIT/issues) tab
@@ -7,8 +7,8 @@ Git GUI Client that's focused on simplicity
 ## Requirements ##
 **Operating System**
 - Windows 10/11 (x64)
-- Linux **(NOT OPTIMIZED)**
-- MacOS **(UNTESTED/NOT COMPILED)**
+- Linux **(NOT STABLE)**
+- MacOS **(NOT COMPILED)**
 
 **Web Rendering Engine ([source](https://docs.tryphotino.io/Photino-Comparison-with-Electron))**
 - Windows: [WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/)
