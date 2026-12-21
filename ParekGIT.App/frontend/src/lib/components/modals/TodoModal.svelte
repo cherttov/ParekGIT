@@ -131,7 +131,7 @@
 
 	.save-btn {
 		padding: 4px 8px;
-		font-size: 12px;
+		font-size: 13px;
 	}
 
 	.save-btn:hover {
@@ -144,7 +144,7 @@
 		background: transparent;
 		border: none;
 		color: var(--text-muted);
-		font-size: 18px;
+		font-size: 19px;
 		padding: 0 4px;
 		transition: color 0.1s ease;
 	}

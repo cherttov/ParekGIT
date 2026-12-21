@@ -104,7 +104,7 @@
 
 	.save-btn {
 		padding: 4px 8px;
-		font-size: 12px;
+		font-size: 13px;
 	}
 
 	.save-btn:hover {
@@ -159,7 +159,7 @@
 
 	.stash-actions :global(.ui-btn) {
 		padding: 4px 8px;
-		font-size: 12px;
+		font-size: 13px;
 	}
 
 	.stash-row:hover .stash-actions :global(.ui-btn-ghost) {

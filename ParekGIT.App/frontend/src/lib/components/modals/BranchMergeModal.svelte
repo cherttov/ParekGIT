@@ -74,8 +74,8 @@
 	}
 
 	.merge-arrow {
-		width: 24px;
-		height: 24px;
+		width: 25px;
+		height: 25px;
 		color: var(--text-muted);
 		mask-image: url("assets/icons/materials_arrow_drop_down.svg");
 		transform: rotate(-90deg);
