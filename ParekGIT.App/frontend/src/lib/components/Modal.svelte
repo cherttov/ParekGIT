@@ -82,7 +82,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		transition: visibility 0.2s, opacity 0.2s ease-in;
+		transition: visibility 0.15s, opacity 0.15s ease;
 	}
 
 	.modal-backdrop.show {
@@ -103,7 +103,7 @@
 		display: flex;
 		flex-direction: column;
 		transform: scale(0.95);
-		transition: transform 0.1s ease-in;
+		transition: transform 0.15s ease;
 	}
 
 	.modal-backdrop.show .modal-content {
