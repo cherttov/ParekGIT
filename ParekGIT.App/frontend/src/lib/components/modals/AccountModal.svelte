@@ -88,7 +88,7 @@
 		border: 1px solid var(--border-color);
 		border-radius: 4px;
 		font-family: inherit;
-		font-size: 12px;
+		font-size: 13px;
 		font-weight: 500;
 		cursor: not-allowed;
 	}
