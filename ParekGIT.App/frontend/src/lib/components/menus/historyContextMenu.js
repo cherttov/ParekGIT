@@ -22,6 +22,10 @@ export function historyMenuItems(c, isLatest) {
 		{ 
 			label: "Copy SHA", 
 			onclick: () => navigator.clipboard.writeText(c.hash)
+		},
+		{
+			label: "View details...",
+			onclick: () => modal.open("commit-details", { c })
 		}
 	];
 }

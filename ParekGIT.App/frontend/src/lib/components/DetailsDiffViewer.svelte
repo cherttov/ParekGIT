@@ -2,6 +2,7 @@
 	import { commitDetails } from "../stores/commitDetails.svelte";
 	import { loadCommitFileDiff } from "../ipc/commands";
 	import { parseDiff, isBinary } from "../utils/parseDiff";
+	import { modal } from "../stores/modal.svelte";
 	import CustomScrollbar from "./CustomScrollbar.svelte";
 	import StatusBadge from "./StatusBadge.svelte";
 
@@ -52,6 +53,10 @@
 		loadCommitFileDiff(commitDetails.hash, file.path);
 	}
 
+	function viewCommitDetails() {
+		modal.open("commit-details", commitDetails)
+	}
+
 	function getLineContent(line) {
 		const raw = line.type === "chunk" ? line.text : line.text.slice(2);
 		return raw.endsWith("\r") ? raw.slice(0, -1) : raw;
@@ -63,6 +68,10 @@
 <div class="viewer">
 	<div class="viewer-header">
 		<div class="header-left">
+			<button class="view-btn" title="View commit"
+				disabled={commitDetails.loading || !commitDetails.hash} onclick={viewCommitDetails}>
+				<div class="ui-icon icon-view"></div>
+			</button>
 			<span class="commit-message">{headerMessage}</span>
 		</div>
 
@@ -144,7 +153,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 16px;
-		padding: 8px 16px;
+		padding: 8px;
 		background-color: var(--bg-panel);
 		font-size: 13px;
 		font-weight: 500;
@@ -156,8 +165,35 @@
 		display: flex;
 		align-items: center;
 		overflow: hidden;
+		gap: 8px;
 		flex: 1;
 		min-width: 0;
+	}
+
+	.view-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0;
+		background: transparent;
+		border: none;
+		color: var(--text-muted);
+		transition: color 0.1s ease;
+	}
+
+	.view-btn:hover {
+		color: var(--accent);
+	}
+
+	.view-btn:disabled {
+		opacity: 0.4;
+		pointer-events: none;
+	}
+
+	.icon-view {
+		width: 16px;
+		height: 16px;
+		mask-image: url("assets/icons/materials_open_in_new.svg");
 	}
 
 	.commit-message {

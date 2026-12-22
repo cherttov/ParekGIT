@@ -17,6 +17,7 @@
 	import LicenseAddModal from "./modals/LicenseAddModal.svelte";
 	import GitIgnoreAddModal from "./modals/GitIgnoreAddModal.svelte";
 	import GitAttributesAddModal from "./modals/GitAttributesAddModal.svelte";
+	import CommitDetailsModal from "./modals/CommitDetailsModal.svelte";
 	import ChangeDiscardModal from "./modals/ChangeDiscardModal.svelte";
 	import ChangeDiscardSelectedModal from "./modals/ChangeDiscardSelectedModal.svelte";
 	import ChangesDiscardAllModal from "./modals/ChangesDiscardAllModal.svelte";
@@ -51,6 +52,9 @@
 		"file-add-license": LicenseAddModal,
 		"file-add-gitignore": GitIgnoreAddModal,
 		"file-add-gitattributes": GitAttributesAddModal,
+
+		// Commit
+		"commit-details": CommitDetailsModal,
 
 		// Change
 		"change-discard": ChangeDiscardModal,
