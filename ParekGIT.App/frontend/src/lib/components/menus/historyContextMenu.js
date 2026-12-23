@@ -25,7 +25,7 @@ export function historyMenuItems(c, isLatest) {
 		},
 		{
 			label: "View details...",
-			onclick: () => modal.open("commit-details", { c })
+			onclick: () => modal.open("commit-details", c)
 		}
 	];
 }

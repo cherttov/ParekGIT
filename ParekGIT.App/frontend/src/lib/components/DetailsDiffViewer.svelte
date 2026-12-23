@@ -1,10 +1,12 @@
 <script>
+	import CustomScrollbar from "./CustomScrollbar.svelte";
+	import StatusBadge from "./StatusBadge.svelte";
 	import { commitDetails } from "../stores/commitDetails.svelte";
 	import { loadCommitFileDiff } from "../ipc/commands";
 	import { parseDiff, isBinary } from "../utils/parseDiff";
 	import { modal } from "../stores/modal.svelte";
-	import CustomScrollbar from "./CustomScrollbar.svelte";
-	import StatusBadge from "./StatusBadge.svelte";
+	import { commit } from "../stores/commit.svelte";
+	import { history } from "../stores/history.svelte";
 
 	let wrapperEl = $state(null);
 	let fileListEl = $state(null);
@@ -54,7 +56,13 @@
 	}
 
 	function viewCommitDetails() {
-		modal.open("commit-details", commitDetails)
+		const c = history.commits.find((x) => x.hash === commitDetails.hash);
+		modal.open("commit-details", {
+			...c,
+			hash: commitDetails.hash,
+			author: commitDetails.author,
+			message: commitDetails.message
+		});
 	}
 
 	function getLineContent(line) {
