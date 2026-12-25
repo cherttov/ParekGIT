@@ -4,8 +4,8 @@
 	let { open = false, data = {}, onclose } = $props();
 
 	const hash = $derived(data?.hash ?? "");
-	const authorName = $derived(data?.author ?? "");
-	const authorEmail = $derived(data?.authorEmail ?? "");
+	const authorName = $derived(data?.author?.name ?? "");
+	const authorEmail = $derived(data?.author?.email ?? "");
 	const author = $derived(
 		authorEmail ? (authorName ? `${authorName} <${authorEmail}>` : `<${authorEmail}>`) : authorName
 	);

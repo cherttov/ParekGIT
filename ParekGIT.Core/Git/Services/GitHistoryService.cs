@@ -22,12 +22,13 @@ namespace ParekGIT.Core.Git.Services
 		// Public methods
 		public async Task<IEnumerable<GitCommit>> GetBranchHistoryAsync(string repoPath, string branchName, int skip = 0, int take = 50) =>
 			GitHistoryParser.Parse(await _executor.ExecuteAsync(repoPath, [
-				"log", branchName, "--skip", skip.ToString(), "-n", take.ToString(), "--pretty=format:%H%x1f%s%x1f%an%x1f%ar%x1f%at"
+				"log", branchName, "--skip", skip.ToString(), "-n", take.ToString(),
+				"--pretty=format:%H%x1f%s%x1f%b%x1f%an%x1f%ae%x1f%ar%x1f%at%x1e"
 			]));
 
 		public async Task<CommitDetailsResult> GetCommitDetailsAsync(string repoPath, string hash) =>
 			GitCommitDetailsParser.Parse(await _executor.ExecuteAsync(repoPath, [
-				"show", "--diff-merges=first-parent", "--name-status", "--format=%an%x1f%s", hash
+				"show", "--diff-merges=first-parent", "--name-status", "--format=%an%x1f%ae%x1f%s", hash
 			]));
 
 		public async Task CheckoutCommitAsync(string repoPath, string commitHash)

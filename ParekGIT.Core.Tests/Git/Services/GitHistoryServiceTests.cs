@@ -15,7 +15,8 @@ namespace ParekGIT.Core.Tests.Git.Services
 		{
 			// Arrange
 			var executor = new FakeGitCommandExecutor();
-			executor.EnqueueOutput("abc1234\u001fInitial commit\u001fJane Doe\u001f2 hours ago\u001f1700000000");
+			executor.EnqueueOutput("abc1234\u001fInitial commit\u001fLine 1\nLine 2\u001fJane Doe\u001fjane@example.com\u001f2 hours ago\u001f1700000000\u001e");
+
 			var service = new GitHistoryService(executor, new FakeLogger(), new FakeGitStatusService());
 
 			// Act
@@ -24,11 +25,14 @@ namespace ParekGIT.Core.Tests.Git.Services
 			// Assert
 			var call = Assert.Single(executor.Calls);
 			Assert.Equal(RepoPath, call.RepoPath);
-			Assert.Equal<string>(["log", "main", "--skip", "0", "-n", "50", "--pretty=format:%H%x1f%s%x1f%an%x1f%ar%x1f%at"], call.Args);
+			Assert.Equal<string>(["log", "main", "--skip", "0", "-n", "50",
+				"--pretty=format:%H%x1f%s%x1f%b%x1f%an%x1f%ae%x1f%ar%x1f%at%x1e"], call.Args);
 			var commit = Assert.Single(commits);
 			Assert.Equal("abc1234", commit.Hash);
 			Assert.Equal("Initial commit", commit.Message);
-			Assert.Equal("Jane Doe", commit.Author);
+			Assert.Equal("Line 1\nLine 2", commit.Description);
+			Assert.Equal("Jane Doe", commit.Author.Name);
+			Assert.Equal("jane@example.com", commit.Author.Email);
 			Assert.Equal("2 hours ago", commit.TimeAgo);
 		}
 
@@ -44,7 +48,8 @@ namespace ParekGIT.Core.Tests.Git.Services
 
 			// Assert
 			var call = Assert.Single(executor.Calls);
-			Assert.Equal<string>(["log", "feature/auth", "--skip", "25", "-n", "10", "--pretty=format:%H%x1f%s%x1f%an%x1f%ar%x1f%at"], call.Args);
+			Assert.Equal<string>(["log", "feature/auth", "--skip", "25", "-n", "10",
+				"--pretty=format:%H%x1f%s%x1f%b%x1f%an%x1f%ae%x1f%ar%x1f%at%x1e"], call.Args);
 		}
 
 		[Fact]
@@ -52,7 +57,7 @@ namespace ParekGIT.Core.Tests.Git.Services
 		{
 			// Arrange
 			var executor = new FakeGitCommandExecutor();
-			executor.EnqueueOutput("Jane Doe\u001ffeat: add history\n\nA\tsrc/History.cs");
+			executor.EnqueueOutput("Jane Doe\u001fjane@example.com\u001ffeat: add history\n\nA\tsrc/History.cs");
 			var service = new GitHistoryService(executor, new FakeLogger(), new FakeGitStatusService());
 
 			// Act
@@ -61,8 +66,9 @@ namespace ParekGIT.Core.Tests.Git.Services
 			// Assert
 			var call = Assert.Single(executor.Calls);
 			Assert.Equal(RepoPath, call.RepoPath);
-			Assert.Equal<string>(["show", "--diff-merges=first-parent", "--name-status", "--format=%an%x1f%s", "deadbeef"], call.Args);
-			Assert.Equal("Jane Doe", details.Author);
+			Assert.Equal<string>(["show", "--diff-merges=first-parent", "--name-status", "--format=%an%x1f%ae%x1f%s", "deadbeef"], call.Args);
+			Assert.Equal("Jane Doe", details.Author.Name);
+			Assert.Equal("jane@example.com", details.Author.Email);
 			Assert.Equal("feat: add history", details.Message);
 			var file = Assert.Single(details.Files);
 			Assert.Equal("A", file.StatusCode);

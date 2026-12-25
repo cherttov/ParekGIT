@@ -9,11 +9,12 @@ namespace ParekGIT.Core.Git.Parsers
 		{
 			var lines = GitParserHelper.SplitLines(rawOutput);
 			if (lines.Length == 0) 
-				return new CommitDetailsResult("Unknown", string.Empty, []);
+				return new CommitDetailsResult(new GitAuthor("Unknown"), string.Empty, []);
 
-			var headerParts = lines[0].Split('\x1f', 2);
-			string author = headerParts[0].Trim();
-			string message = headerParts.Length > 1 ? headerParts[1].Trim() : string.Empty;
+			var headerParts = lines[0].Split('\x1f', 3);
+			string authorName = headerParts[0].Trim();
+			string authorEmail = headerParts.Length > 1 ? headerParts[1].Trim() : string.Empty;
+			string message = headerParts.Length > 2 ? headerParts[2].Trim() : string.Empty;
 
 			var files = new List<GitFileStatus>();
 			foreach (var line in lines.Skip(1))
@@ -28,7 +29,7 @@ namespace ParekGIT.Core.Git.Parsers
 				});
 			}
 
-			return new CommitDetailsResult(author, message, files);
+			return new CommitDetailsResult(new GitAuthor(authorName, authorEmail), message, files);
 		}
 	}
 }

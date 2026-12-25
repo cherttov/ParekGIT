@@ -7,10 +7,11 @@ namespace ParekGIT.Core.Models
 		public GitCommit() { }
 
 		[SetsRequiredMembers]
-		public GitCommit(string hash, string message, string author, string timeAgo, DateTime commitDate)
+		public GitCommit(string hash, string message, string description, GitAuthor author, string timeAgo, DateTime commitDate)
 		{
 			Hash = hash;
 			Message = message;
+			Description = description ?? string.Empty;
 			Author = author;
 			TimeAgo = timeAgo;
 			CommitDate = commitDate;
@@ -18,7 +19,8 @@ namespace ParekGIT.Core.Models
 
 		public required string Hash { get; init; }
 		public required string Message { get; init; }
-		public required string Author { get; init; }
+		public string Description { get; init; } = string.Empty;
+		public required GitAuthor Author { get; init; }
 		public required string TimeAgo { get; init; }
 		public required DateTime CommitDate { get; init; }
 	}

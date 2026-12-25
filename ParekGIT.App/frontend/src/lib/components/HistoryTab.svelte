@@ -35,7 +35,7 @@
 					onclick={() => onSelect(c)} oncontextmenu={(e) => contextMenu.open(e, historyMenuItems(c, i === 0), c.hash)}>
 						<div class="history-message">{c.message}</div>
 						<div class="history-meta">
-							<div class="history-author">{c.author}</div>
+							<div class="history-author">{c.author.name}</div>
 							<div>{c.timeAgo}</div>
 						</div>
 				</div>

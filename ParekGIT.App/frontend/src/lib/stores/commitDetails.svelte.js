@@ -1,7 +1,7 @@
 export const commitDetails = $state({
 	hash: "",
 	message: "",
-	author: "",
+	author: { name: "", email: "" },
 	files: [],
 	selectedFile: "",
 	diffText: "",
@@ -11,7 +11,7 @@ export const commitDetails = $state({
 	startLoad(hash) {
 		this.hash = hash;
 		this.message = "";
-		this.author = "";
+		this.author = { name: "", email: "" };
 		this.files = [];
 		this.selectedFile = "";
 		this.diffText = "";
@@ -20,7 +20,7 @@ export const commitDetails = $state({
 	},
 	
 	reset() {
-		this.hash = ""; this.message = ""; this.author = "";
+		this.hash = ""; this.message = ""; this.author = { name: "", email: "" };
 		this.files = []; this.selectedFile = "";
 		this.diffText = ""; this.loading = false; this.loadingDiff = false;
 	}

@@ -57,8 +57,7 @@
 
 	function viewCommitDetails() {
 		const c = history.commits.find((x) => x.hash === commitDetails.hash);
-		modal.open("commit-details", {
-			...c,
+		modal.open("commit-details", c ?? {
 			hash: commitDetails.hash,
 			author: commitDetails.author,
 			message: commitDetails.message

@@ -16,7 +16,8 @@ namespace ParekGIT.Core.Tests.Git.Parsers
 			var result = GitCommitDetailsParser.Parse(rawOutput!);
 
 			// Assert
-			Assert.Equal("Unknown", result.Author);
+			Assert.Equal("Unknown", result.Author.Name);
+			Assert.Equal(string.Empty, result.Author.Email);
 			Assert.Equal(string.Empty, result.Message);
 			Assert.Empty(result.Files);
 		}
@@ -25,19 +26,20 @@ namespace ParekGIT.Core.Tests.Git.Parsers
 		public void Parse_HeaderOnlyWithoutFiles_ReturnsAuthorAndMessageWithEmptyFiles()
 		{
 			// Arrange
-			string raw = "  Jane Doe  \x1f  Initial empty commit  ";
+			string raw = "  Jane Doe  \x1f  jane@example.com  \x1f  Initial empty commit  ";
 
 			// Act
 			var result = GitCommitDetailsParser.Parse(raw);
 
 			// Assert
-			Assert.Equal("Jane Doe", result.Author);
+			Assert.Equal("Jane Doe", result.Author.Name);
+			Assert.Equal("jane@example.com", result.Author.Email);
 			Assert.Equal("Initial empty commit", result.Message);
 			Assert.Empty(result.Files);
 		}
 
 		[Fact]
-		public void Parse_HeaderWithoutDelimiter_ReturnsAuthorAndEmptyMessage()
+		public void Parse_HeaderWithoutDelimiter_ReturnsAuthorAndEmptyEmailAndMessage()
 		{
 			// Arrange
 			string raw = "Jane Doe\nM\tsrc/Program.cs";
@@ -46,7 +48,8 @@ namespace ParekGIT.Core.Tests.Git.Parsers
 			var result = GitCommitDetailsParser.Parse(raw);
 
 			// Assert
-			Assert.Equal("Jane Doe", result.Author);
+			Assert.Equal("Jane Doe", result.Author.Name);
+			Assert.Equal(string.Empty, result.Author.Email);
 			Assert.Equal(string.Empty, result.Message);
 			var file = Assert.Single(result.Files);
 			Assert.Equal("M", file.StatusCode);
@@ -57,13 +60,14 @@ namespace ParekGIT.Core.Tests.Git.Parsers
 		public void Parse_MessageContainingUnitSeparator_PreservesFullMessage()
 		{
 			// Arrange
-			string raw = "Jane Doe\u001ffix: part1\x1fpart2";
+			string raw = "Jane Doe\u001fjane@example.com\u001ffix: part1\x1fpart2";
 
 			// Act
 			var result = GitCommitDetailsParser.Parse(raw);
 
 			// Assert
-			Assert.Equal("Jane Doe", result.Author);
+			Assert.Equal("Jane Doe", result.Author.Name);
+			Assert.Equal("jane@example.com", result.Author.Email);
 			Assert.Equal("fix: part1\x1fpart2", result.Message);
 		}
 
@@ -72,7 +76,7 @@ namespace ParekGIT.Core.Tests.Git.Parsers
 		{
 			// Arrange
 			string raw = string.Join("\r\n",
-				"Parek4Life\u001ffeat: add parsers",
+				"Parek4Life\u001fparek@example.com\u001ffeat: add parsers",
 				"",
 				"A\tsrc/NewFile.cs",
 				"M\tsrc/ExistingFile.cs",
@@ -83,7 +87,8 @@ namespace ParekGIT.Core.Tests.Git.Parsers
 			var result = GitCommitDetailsParser.Parse(raw);
 
 			// Assert
-			Assert.Equal("Parek4Life", result.Author);
+			Assert.Equal("Parek4Life", result.Author.Name);
+			Assert.Equal("parek@example.com", result.Author.Email);
 			Assert.Equal("feat: add parsers", result.Message);
 			Assert.Equal(3, result.Files.Count);
 			Assert.Equal("A", result.Files[0].StatusCode);
@@ -99,7 +104,7 @@ namespace ParekGIT.Core.Tests.Git.Parsers
 		{
 			// Arrange
 			string raw = string.Join("\n",
-				"Parek4Life\x1frefactor: rename and copy",
+				"Parek4Life\x1fparek@example.com\x1frefactor: rename and copy",
 				"R100\tsrc/OldName.cs\tsrc/NewName.cs",
 				"C085\tsrc/Source.cs\tsrc/Copy.cs"
 			);
@@ -120,7 +125,7 @@ namespace ParekGIT.Core.Tests.Git.Parsers
 		{
 			// Arrange
 			string raw = string.Join("\n",
-				"Parek4Life\x1ffix: minor update",
+				"Parek4Life\x1fparek@example.com\x1ffix: minor update",
 				"malformed line without tab",
 				"M\tsrc/Valid.cs"
 			);

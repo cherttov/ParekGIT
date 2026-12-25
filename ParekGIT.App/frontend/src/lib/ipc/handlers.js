@@ -166,7 +166,7 @@ export function registerHandlers() {
 	// Commit
 	onIpc(IpcActions.COMMIT_DETAILS_LOADED, (p) => {
 		commitDetails.message = p.message ?? "";
-		commitDetails.author = p.author ?? "";
+		commitDetails.author = p.author ?? { name: "", email: "" };
 		commitDetails.files = p.files ?? [];
 		commitDetails.selectedFile = "";
 		commitDetails.diffText = "";
