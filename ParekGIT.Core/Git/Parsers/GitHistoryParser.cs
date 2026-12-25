@@ -1,5 +1,4 @@
-﻿using ParekGIT.Core.Git.Helpers;
-using ParekGIT.Core.Models;
+﻿using ParekGIT.Core.Models;
 
 namespace ParekGIT.Core.Git.Parsers
 {

@@ -5,7 +5,6 @@
 	import { loadCommitFileDiff } from "../ipc/commands";
 	import { parseDiff, isBinary } from "../utils/parseDiff";
 	import { modal } from "../stores/modal.svelte";
-	import { commit } from "../stores/commit.svelte";
 	import { history } from "../stores/history.svelte";
 
 	let wrapperEl = $state(null);
