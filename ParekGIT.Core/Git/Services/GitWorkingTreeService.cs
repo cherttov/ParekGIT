@@ -71,13 +71,13 @@ namespace ParekGIT.Core.Git.Services
 		public Task IgnoreFileAsync(string repoPath, string filePath)
 		{
 			string pattern = filePath.Replace("\\", "/");
-			return IgnorePatternAsync(repoPath, pattern, filePath, false);
+			return IgnorePatternAsync(repoPath, pattern, filePath, recursive: false);
 		}
 
 		public Task IgnoreFolderAsync(string repoPath, string filePath)
 		{
 			string pattern = filePath.Replace("\\", "/").TrimEnd('/') + "/";
-			return IgnorePatternAsync(repoPath, pattern, filePath, true);
+			return IgnorePatternAsync(repoPath, pattern, filePath, recursive: true);
 		}
 
 		public Task IgnoreExtensionAsync(string repoPath, string filePath)
@@ -86,7 +86,7 @@ namespace ParekGIT.Core.Git.Services
 			if (string.IsNullOrEmpty(ext))
 				throw new ArgumentException($"File '{filePath}' has no extension to ignore.");
 			string pattern = "*" + ext;
-			return IgnorePatternAsync(repoPath, pattern, pattern, true);
+			return IgnorePatternAsync(repoPath, pattern, pattern, recursive: true);
 		}
 
 		// Private helpers

@@ -30,7 +30,7 @@ namespace ParekGIT.Bridge.Handlers
 		public async Task ExecuteAsync(JsonElement payload)
 		{
 			string repoPath = payload.GetRequiredString("repoPath");
-			bool deleteLocal = payload.GetOptionalBool("deleteLocal", false);
+			bool deleteLocal = payload.GetOptionalBool("deleteLocal", defaultValue: false);
 
 			// Delete from database
 			await _repoStore.DeleteRepositoryAsync(repoPath);

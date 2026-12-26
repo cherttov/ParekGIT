@@ -28,7 +28,7 @@ namespace ParekGIT.Bridge.Handlers
 			string repoPath = payload.GetRequiredString("repoPath");
 			string message = payload.GetRequiredString("message");
 			string description = payload.GetOptionalString("description");
-			List<string> files = payload.GetRequiredStringList("files", false);
+			List<string> files = payload.GetRequiredStringList("files", allowEmpty: false);
 
 			await _workingTreeService.CommitAsync(repoPath, message, description, files);
 			await _syncNotifier.RefreshRemoteSyncStatusAsync(repoPath);
