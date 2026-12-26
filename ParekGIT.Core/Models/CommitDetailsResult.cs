@@ -7,7 +7,7 @@ namespace ParekGIT.Core.Models
 		public CommitDetailsResult() { }
 
 		[SetsRequiredMembers]
-		public CommitDetailsResult(GitAuthor author, string message, List<GitFileStatus>? files)
+		public CommitDetailsResult(GitAuthor author, string message, List<GitFileStatus>? files = null)
 		{
 			Author = author;
 			Message = message;

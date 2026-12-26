@@ -11,11 +11,11 @@ namespace ParekGIT.Core.Models
 		{
 			HasLicense = hasLicense;
 			HasGitIgnore = hasGitIgnore;
-			HasGitAttributes = HasGitAttributes;
+			HasGitAttributes = hasGitAttributes;
 		}
 
 		public required bool HasLicense { get; init; }
-		public required bool HasGitIgnore{ get; init; }
+		public required bool HasGitIgnore { get; init; }
 		public required bool HasGitAttributes { get; init; }
 	}
 }

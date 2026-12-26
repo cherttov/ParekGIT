@@ -7,12 +7,13 @@ namespace ParekGIT.Core.Models
 		public GitBranch() { }
 
 		[SetsRequiredMembers]
-		public GitBranch(string name, bool? isCurrent, bool? isRemote, bool? isDetached, string targetCommitHash, string? remoteBranch)
+		public GitBranch(string name, string targetCommitHash, bool isCurrent = false, bool isRemote = false,
+			bool isDetached = false, string? remoteBranch = null)
 		{
 			Name = name;
-			IsCurrent = isCurrent ?? false;
-			IsRemote = isRemote ?? false;
-			IsDetached = isDetached ?? false;
+			IsCurrent = isCurrent;
+			IsRemote = isRemote;
+			IsDetached = isDetached;
 			TargetCommitHash = targetCommitHash;
 			RemoteBranch = remoteBranch ?? string.Empty;
 		}

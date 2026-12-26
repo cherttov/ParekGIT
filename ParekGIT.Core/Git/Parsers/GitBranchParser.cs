@@ -36,7 +36,7 @@ namespace ParekGIT.Core.Git.Parsers
 					? $"(detached at {(targetCommitHash.Length >= 7 ? targetCommitHash[..7] : targetCommitHash)})"
 					: name;
 
-				branches.Add(new GitBranch(displayName, isCurrent, isRemote, isDetached, targetCommitHash, remoteBranch));
+				branches.Add(new GitBranch(displayName, targetCommitHash, isCurrent, isRemote, isDetached, remoteBranch));
 			}
 
 			// Clean up 'origin/example' etc.

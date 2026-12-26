@@ -7,7 +7,7 @@ namespace ParekGIT.Core.Models
 		public GitStash() { }
 
 		[SetsRequiredMembers]
-		public GitStash(string selector, string commitHash, string message, string? branchName)
+		public GitStash(string selector, string commitHash, string message, string? branchName = null)
 		{
 			Selector = selector;
 			CommitHash = commitHash;

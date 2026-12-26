@@ -7,8 +7,8 @@ namespace ParekGIT.Core.Models
 		public CreateRepoRequest() { }
 
 		[SetsRequiredMembers]
-		public CreateRepoRequest(string repoName, string localPath, string? gitIgnore, string? license,
-			string? licenseYear, string? licenseOrganization, string? licenseProject)
+		public CreateRepoRequest(string repoName, string localPath, string? gitIgnore = null, string? license = null,
+			string? licenseYear = null, string? licenseOrganization = null, string? licenseProject = null)
 		{
 			RepoName = repoName;
 			LocalPath = localPath;

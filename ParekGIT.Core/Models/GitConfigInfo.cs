@@ -1,13 +1,10 @@
-﻿using System.Diagnostics.CodeAnalysis;
-
-namespace ParekGIT.Core.Models
+﻿namespace ParekGIT.Core.Models
 {
 	public record GitConfigInfo
 	{
 		public GitConfigInfo() { }
 
-		[SetsRequiredMembers]
-		public GitConfigInfo(string? name, string? email)
+		public GitConfigInfo(string? name, string? email = null)
 		{
 			Name = name ?? string.Empty;
 			Email = email ?? string.Empty;
